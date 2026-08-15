@@ -1,3 +1,6 @@
+// Copyright (c) 2021-2026 Zhang Weidong <zwd@funlang.org>
+// SPDX-License-Identifier: MIT
+
 use 'lib-yaml.fun';
 use 'lib-regex.fun';
 
