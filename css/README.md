@@ -1,4 +1,6 @@
-# Rules
+# Atomic CSS Rules
+
+**[English](./README.md)** | [简体中文](./README-cn.md)
 
 ## 1. padding/margin
 p0, m.1, pl2, mt3px, px4%

@@ -1,9 +1,8 @@
-
-s         = \w+                                                                 # 小写字母, 正则表达式, 在规则中使用时换成大写
+s         = \w+                                                                 # lowercase letters, a regex; replaced with uppercase when used in rules
 ss        = [\w\-]+
 n         = -?(\d*\.)?\d+|--\w+
 u         = \w+|%
-PM        = {p: 'padding', m: 'margin'}                                         # 大写, 缩写列表, 在规则左侧时为 p|m, 在规则右侧时展开为 PM[pm]
+PM        = {p: 'padding', m: 'margin'}                                         # uppercase, abbreviation list; p|m on the left, expands to PM[pm] on the right
 HW        = {h: 'height', w: 'width'}
 XN        = {x: 'max', n: 'min'}
 LTRB      = {l: 'left', t: 'top', r: 'right', b: 'bottom'}
@@ -12,17 +11,17 @@ OOZ       = {op: 'opacity', ord: 'order', z: 'z-index'}
 POS       = {pos: 'position', d: 'display', cs: 'cursor', v: 'visibility', ws: 'white-space', us: 'user-select', pe: 'pointer-events'}
 OF        = {o: 'overflow'}
 COLOR     = {b: 'background', c: 'color'}
-IF        = (s, set, b = '-', a = '') => s ? b + (set[s]||s) + a : ''           # 大写, 函数, 可以应用在规则右侧
+IF        = (s, set, b = '-', a = '') => s ? b + (set[s]||s) + a : ''           # uppercase, a function; can be applied on the right side of a rule
 NUMS      = (num, unit) => /^--/.test(num) ? `var(${num})` : `${unit ? num : num / 4}${unit || 'rem'}`
 MINW      = {sm: 640, s: 640, md: 768, m: 768, lg: 1024, l: 1024, xl: 1280, '2xl': 1536, xxl: 1536}
 
-# 规则, 左侧为 BNF 形正则式, (名称 类型), 方括号 [] 表示可选; 规则右式中 {} 翻译为 ${}, [] 翻译为可选的 ${IF(...)}
+# Rules: the left side is a BNF-like regex, (name type), square brackets [] mean optional; on the right side {} translates to ${}, [] translates to optional ${IF(...)}
 # padding/margin
 (pm PM) [side LTRB] (num N) [unit U] = {pm}[-side]:{NUMS(num,unit)}
-# 上式翻译为下式
+# the line above translates to the line below
 # /^(?<pm>p|m)(?<side>l|t|r|b)?(?<num>-?(\d*\.)?\d+)(?<unit>\w+|%)?$/, `${PM[pm]}${IF(side,LTRB)}:${NUMS(num,unit)}`
 
-# 合并式规则, 翻译成多条短语, 可以再次应用规则
+# combining rules, translate to several phrases, which can be re-applied
 (pm [pm]) x (any) => {pm}l{any} {pm}r{any}
 (pm [pm]) y (any) => {pm}t{any} {pm}b{any}
 
@@ -32,7 +31,7 @@ MINW      = {sm: 640, s: 640, md: 768, m: 768, lg: 1024, l: 1024, xl: 1280, '2xl
 # left/top/right/bottom
 (side LTRB) (num N) [unit U] = {side}:{NUMS(num,unit)}
 # opacity/order/z-index
-(ooz OOZ) (num N) = {ooz}:{/^--/.test(num) ? `var(${num})` : num > 1 && ooz == 'op' ? num / 100 : num}
+(ooz OOZ) (num N) = {oz}:{/^--/.test(num) ? `var(${num})` : num > 1 && ooz == 'op' ? num / 100 : num}
 # position/display/overflow
 (pos POS) - (value SS) = {pos}:{value}
 (of OF) [xy x|y] - (value S) = {of}[-xy]:{value}
@@ -44,17 +43,13 @@ MINW      = {sm: 640, s: 640, md: 768, m: 768, lg: 1024, l: 1024, xl: 1280, '2xl
 (a brad) (side LTRB) (sidE LTRB) (num N) [unit U] = border-{side}-{sidE}-radius:{NUMS(num,unit)}
 (a brad) (side [tb]) (any) => brad{side}l{any} brad{side}r{any}
 
-# 属性样式语法
-# 1. 空属性, 表达 样式和值, 用 正则表达式 可以直接替换
-# 2. 属性=值, 表达为 修饰符=样式和值 组
-#    修饰符主要分为 3 种:
-#    1. 伪类, 后修饰符, 如 hover=m1, after="p1 text-center", 用于 :hover, :after 等
-#    2. 父/前 伪类, 前修饰符, 如 a-hover=m1, a~not-hover=d-none 等
-#    3. 媒体查询类
-# 3. 属性=值, 表达为 分组=样式和值 组, 如
-#    bg="... ... ...", animate="... ... ..."
+# attribute-style syntax
+# 1. empty attribute, expresses a style and value, can be replaced directly by a regex
+# 2. attribute=value, expresses a set of modifier=style-and-value groups
+#    modifiers mainly come in 3 kinds:
+#    1. pseudo-class, post modifier, e.g. hover=m1, after="p1 text-center", for :hover, :after etc.
+#    2. parent/previous pseudo-class, pre modifier, e.g. a-hover=m1, a~not-hover=d-none etc.
+#    3. media query kind
+# 3. attribute=value, expresses a set of group=style-and-value groups, e.g.
+#    bg="... ...", animate="... ..."
 #
-
-media = ((?<media>sm?|md?|lg?|xl|[2x]xl|print):)?
-state = ((?<before>(?!not)\w+)(?<to>[-+~\^]))?(?<not>not-)?(?<after>hover|focus(-\w+)?|active|after|before|(first|last)(-\w+)*)
-group = (?<group>bd|bl|bt|br|bb|bg|a|al|font|flex|grid|mask)

@@ -1,25 +1,82 @@
 # z-data
 
-Z-data 是一个超轻量级的零配置嵌入式前端框架.
-Z-data is an extremely lightweight zero configuration embedded mini front-end framework.
+> An extremely lightweight, zero-config, zero-dependency, VDOM-less embedded front-end framework.
+> No build step required. Write plain H5 DOM, drive the view with template directives, and do all
+> styling inline with an atomic CSS engine.
 
-[[English](./README-en.md)] [[中文](./README-cn.md)]
+**[English](./README.md)** | [简体中文](./README-cn.md)
 
-# 1. 特性 | Features:
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Funlang%2Fz--data-blue.svg)](https://github.com/Funlang/z-data)
 
-- 没有虚拟 DOM | Without VDOM
-- 零配置零依赖, 无需编译 | Zero configuration zero dependency, no compile time
-- 极简, 超轻量级 | Extremely simple and lightweight, minify ~ 8K, gzipped < 5K
-- H5 模板技术, 支持 for/if/else/use 等 | H5 template supports for/if/else/use
-- 模板支持多根 | Template supports multi-roots
-- 支持双向数据绑定和事件  | Data dual-binding and events
-- 嵌入式, 可以和其他框架无缝嵌入 | Embedded, run with other front-end frameworks (such as Vue) together easily
-- 更多语法糖, 特别对 class 和 style 友好 | Useful syntax sugars, friendly for class and style
-- 鼓励配合 tailwind 以 H5 DOM 为中心 | Run with tailwind, supports production with H5 DOM inline
+---
 
-# 2. 示例 | Examples:
+## Table of Contents
+
+- [About](#about)
+- [Features](#features)
+- [Quick Start](#quick-start)
+- [Installation](#installation)
+- [Demos](#demos)
+- [Scope](#scope)
+- [Template Directives](#template-directives)
+- [Data Binding](#data-binding)
+- [class / style Shorthands](#class--style-shorthands)
+- [Atomic CSS](#atomic-css)
+- [Events](#events)
+- [Dynamic Props / Events & Custom Directives](#dynamic-props--events--custom-directives)
+- [Variables](#variables)
+- [Functions & API](#functions--api)
+- [Components (z-comp)](#components-z-comp)
+- [z-json Utilities](#z-json-utilities)
+- [z-data studio (z-pen)](#z-data-studio-z-pen)
+- [Browser Compatibility](#browser-compatibility)
+- [Project Structure](#project-structure)
+- [Performance](#performance)
+- [Join Us](#join-us)
+- [License](#license)
+
+---
+
+## About
+
+z-data is a **minimal reactive front-end framework** built around a simple idea:
+
+- **No virtual DOM** — operates directly on the H5 DOM for high performance.
+- **Zero config, zero dependency, no build step** — a single JS file, plug and play.
+- **Embeddable** — coexists seamlessly with other frameworks (e.g. Vue, Alpine).
+- **Template directives** — supports `for / if / else / use`.
+- **Atomic CSS** — a Tailwind-like rules engine that generates styles inline, with no build tools.
+- **Rich syntax sugar** — especially friendly for `class` and `style`.
+
+z-data drives view and data through HTML attributes (directives), uses `<template>` tags for loops and
+conditionals, and provides a complete set of concise markers such as `!`, `#`, `.`, `..`, `:`, `::`, `@`
+for binding, styling, and events, so you can stay focused on the H5 DOM itself.
+
+Project homepage: <https://funlang.org/z-data/>
+
+---
+
+## Features
+
+- No virtual DOM, direct DOM manipulation, great performance
+- Zero config, zero dependency, no build step
+- Extremely small: ~8K minified, < 5K gzipped
+- H5 template technology with `for / if / else / use`
+- Templates support multiple root nodes
+- Two-way data binding and events
+- Embeddable alongside Vue, Alpine and other frameworks
+- Rich syntax sugar, friendly to `class` and `style`
+- **Built-in Atomic CSS engine** — inline styling without Tailwind / build tools
+- H5 DOM-centered, build production apps directly in HTML
+
+---
+
+## Quick Start
 
 ```html
+<script src="//cdn.jsdelivr.net/gh/Funlang/z-data@main/dist/z-data.min.js"></script>
+
 <div z-data="{name:'hello-world.html',items:{i:1,j:2,k:3}}"
      #background=`silver`
 >
@@ -45,23 +102,40 @@ Z-data is an extremely lightweight zero configuration embedded mini front-end fr
 </div>
 ```
 
-在线 demo | Online demo:
+> Note: `#xxx=...`, `!xxx=...`, `..xxx=...` etc. are built-in style / class shorthands, documented below.
 
-* https://codepen.io/funlang/pen/NWdOQye
+---
 
-TodoMVC:
+## Installation
 
-* https://codepen.io/funlang/pen/ExZOGJy
+### CDN
 
-复杂数据绑定 | Data bindings for complex data:
+```html
+<script src="//cdn.jsdelivr.net/gh/Funlang/z-data@main/dist/z-data.min.js"></script>
+```
 
-* https://codepen.io/funlang/pen/OJWrJep
+Build artifacts live in `dist/`:
 
-一个表单示例 | z-data form demo:
+| File | Description |
+| --- | --- |
+| `z-data.min.js` | Core framework for modern browsers |
+| `z-data.js` | Core framework (unminified) |
+| `z-data.min.es2015.js` | ES2015-compatible build |
+| `z-data.min.all.js` | Core + `z-json` utilities + full Atomic CSS support |
 
-* https://funlang.org/z-data/?url=./test/z-data-form-demo.html
+---
 
-z-cloak example:
+## Demos
+
+- **Online demo (hello-world)**: <https://codepen.io/funlang/pen/NWdOQye>
+- **TodoMVC**: <https://codepen.io/funlang/pen/ExZOGJy>
+- **Complex data binding**: <https://codepen.io/funlang/pen/OJWrJep>
+- **Form demo**: <https://funlang.org/z-data/?url=./test/z-data-form-demo.html>
+- **Component demos**: <https://codepen.io/funlang/pen/ExZBPJL>, <https://codepen.io/funlang/pen/RwKzaOo>
+
+### z-cloak example
+
+Prevents flash of unstyled content before initialization, combined with CSS `[z-cloak] { display: none }`:
 
 ```html
 z-data
@@ -74,283 +148,324 @@ z-data
 </style>
 ```
 
-## 2.1. z-data studio
+---
 
-可以在线创建/调试/预览 z-data 代码
-Online IDE for creating/debugging/previewing z-data code/app/comp
+## Scope
 
-* https://funlang.org/z-data/
-
-# 3. 用法 | Usage:
-
-## 3.1. 安装 | Install
-
-- CDN https://cdn.jsdelivr.net/gh/Funlang/z-data@main/dist/z-data.min.js
+- The `z-data` attribute launches a ZData scope:
 
   ```html
-  <script src=//cdn.jsdelivr.net/gh/Funlang/z-data@main/dist/z-data.min.js></script>
+  <tag z-data=...></tag>
   ```
 
-## 3.2. 作用域 | Scope
+- `z-data` supports an `init` function that runs on initialization:
 
-  - z-data 属性创建 ZData 作用域 | z-data attribute launch a ZData scope
-  
-    ```html
-    <tag z-data=...></tag>
-    ```
+  ```html
+  <tag z-data=... init=...></tag>
+  ```
 
-    z-data 支持一个 init 函数, 在组件初始化时执行
-    z-data supports an init function, will run when initialization
+- The `z-data` expression can be a function expression:
 
-    ```html
-    <tag z-data=... init=...></tag>
-    ```
-
-    z-data 表达式可以是一个函数表达式, 如:
-    z-data expression can be a function expression, e.g.:
-
-    ```html
-    <tag z-data="(args=>{
-        // some codes ...
-        return {
-          // some props ...
-        }
-      })()"></tag>
-
-    <tag z-data="args=>{
-        // some codes ...
-        return {
-          // some props ...
-        }
-      }"></tag>
-    ```
-
-    z-data HTML 模块文件 (文件开头是 z-data) | z-data html module (begin with z-data)
-
-    ```html
-    z-data
-    <tag init=...></tag>
-
-    <script>
+  ```html
+  <tag z-data="(args=>{
       // some codes ...
       return {
         // some props ...
       }
-    </script>
-    ```
+    })()"></tag>
 
-  - z-none 关闭 ZData 作用域, 其内部节点 ZData 会跳过 | z-none stop the ZData scope, all inner tags will be ignored with ZData
-
-    ```html
-    <tag z-none>
-      ...
-    </tag>
-    ```
-
-  - 与其他框架共存 | Run with another framework together
-
-    在 ZData 根节点用类似以下的方式处理 (x-ignore 改为其他框架关闭作用域的属性名)
-    add x-ignore attribute to the root tag of ZData (x-ignore and other name of the 3rd framework):
-    ```html
-    <tag z-data=... x-ignore></tag>
-    ```
-    在其他框架根节点加 z-none 即可
-    add z-none to other tag will skip ZData process
-
-## 3.3. 模板 | template
-
-  - template for
-
-    ```html
-    <template for='k:v,i in ...' key=...></template>
-    ```
-    ZData 依赖 key, 如果没有指定 key, 则优先选用 k 做 key, 否则用 v 做 key 键
-    k : v , i 可以部分可选, 如:
-    ZData is key needed, if key specified, the k will be key, or the v will be key
-    k : v , i is optional for some var, e.g.:
-
-    ```html
-    <template for='k:v,i in items'></template>
-    <template for='  v   in items'></template>
-    <template for='k:    in items'></template>
-    <template for='   ,i in items'></template>
-    <template for='k:v   in items'></template>
-    <template for='  v,i in items'></template>
-    <template for=items></template>
-    ```
-
-  - template if/else
-
-    ```html
-    <template if=...></template>
-    <template else if=...></template>
-    <template else></template>
-    ```
-
-  - template use
-
-    ```html
-    <z z-none>
-        <template id=t1>
-            <div>template id = t1</div>
-        </template>
-    </z>
-
-    <template use=#t1></template>
-    ```
-
-## 3.4. 绑定 | data binding
-
-  - : 用来做属性绑定, 其中 :: 是双向绑定 | : directive a data binding, :: directive a data dual-binding (like modal in some framework)
-
-    ```html
-    <tag :attr-name1=... ::attr-name2=...></tag>
-    ```
-
-### 3.4.1. :text :html
-
-  :text :html 分别对应 textContent 和 innerHTML
-  :text :html for textContent and innerHTML
-
-### 3.4.2. :class
-
-  :class 支持 [] {} 和 字符串三种, 这些 classname 会按顺序合并处理
-  :class supports [] {} and string, these will be combine to the classname in order
-
-### 3.4.3. :class 简写 | :class shorthand
-
-:class 支持 :class.name1.name2=...
-:class supports :class.name1.name2=...
-  ```
-  可以简写为 .name1.name2=...
-  如果 classname 后面为 -, 且返回值不是 boolean, 则将其值加入到 classname, 如:
-    .p-=1 则 classList 里会增加 p-1
-  ```
-  ```
-  the shorthand is .name1.name2=...
-  if classname ends with -, and not return boolean, the value will be append to classname, e.g.:
-    .p-=1 causes p-1 added to classList
+  <tag z-data="args=>{
+      // some codes ...
+      return {
+        // some props ...
+      }
+    }"></tag>
   ```
 
-### 3.4.4. :style
+- **z-data HTML module file**: begins with `z-data`; the data is whatever a `<script>` block `return {...}`s:
 
-:style 支持 :css 别名, 支持 {} 和字符串两种, 字符串会按顺序覆盖
-:style supports :css shorthand, supports {} and string, the style property will be overwrite in order
+  ```html
+  z-data
+  <tag init=...></tag>
 
-### 3.4.5. :style 简写 | :style shorthand
-
-:style 支持 :style.name.value=...
-:style supports :style.name.value=...
-  ```
-  :style.name=value / :css.name=value
-  :style.name.value=条件 / :css.name.value=...
-  可以简写为 ..name 和 #name, 以及 !name=string-value, 如下:
-    ..width=`100px`
-    #border-width=`4px`
-    !border-width=4px
-    #--a-css-var=`'${theCssVarValue}'`
-  ```
-  ```
-  :style.name=value / :css.name=value
-  :style.name.value=condition / :css.name.value=...
-  the shorthand is ..name and #name, and !name=string-value, as below:
-    ..width=`100px`
-    #border-width=`4px`
-    !border-width=4px
-    #--a-css-var=`'${theCssVarValue}'`
+  <script>
+    // some codes ...
+    return {
+      // some props ...
+    }
+  </script>
   ```
 
-#### 3.4.5.1 ZData.ss(s)
+- `z-none` stops the ZData scope; all inner nodes are ignored by ZData:
 
+  ```html
+  <tag z-none>
+    ...
+  </tag>
+  ```
+
+- **Coexistence with other frameworks**: add `x-ignore` (or the other framework's own opt-out attribute) to
+  the ZData root tag; add `z-none` to other roots to skip ZData processing:
+
+  ```html
+  <tag z-data=... x-ignore></tag>
+  ```
+
+---
+
+## Template Directives
+
+### `for`
+
+```html
+<template for='k:v,i in ...' key=...></template>
 ```
+
+ZData relies on `key` for diffing. If no `key` is given, `k` is used first, otherwise `v`.
+`k : v , i` are each optional:
+
+```html
+<template for='k:v,i in items'></template>
+<template for='  v   in items'></template>
+<template for='k:    in items'></template>
+<template for='   ,i in items'></template>
+<template for='k:v   in items'></template>
+<template for='  v,i in items'></template>
+<template for=items></template>
+```
+
+### `if / else`
+
+```html
+<template if=...></template>
+<template else if=...></template>
+<template else></template>
+```
+
+### `use`
+
+Reuse a template fragment:
+
+```html
+<z z-none>
+    <template id=t1>
+        <div>template id = t1</div>
+    </template>
+</z>
+
+<template use=#t1></template>
+```
+
+---
+
+## Data Binding
+
+`:` does one-way binding, `::` does two-way binding (similar to `v-model` in other frameworks):
+
+```html
+<tag :attr-name1=... ::attr-name2=...></tag>
+```
+
+### `:text` `:html`
+
+Map to `textContent` and `innerHTML` respectively.
+
+### `:class`
+
+Supports `[]`, `{}` and string forms, merged into the classList in order:
+
+```html
+<div :class="['a', {b: true}, 'c d']"></div>
+```
+
+### `:class` shorthand (`.name`)
+
+```html
+<tag :class.name1.name2=...></tag>
+```
+
+Can be shortened to `.name1.name2=...`. If a classname ends with `-` and the return value is not boolean,
+the value is appended to the classname; e.g. `.p-=1` adds `p-1` to the classList.
+
+### `:style`
+
+Supports the `:css` alias, plus `{}` and string forms; strings overwrite in order:
+
+```html
+<tag :style="{fontSize: '20px'}"></tag>
+<tag :css="'color:red'"></tag>
+```
+
+### `:style` shorthand (`..name` `#name` `!name`)
+
+```html
+<tag :style.name.value=...></tag>
+```
+
+- `:style.name=value` / `:css.name=value`
+- `:style.name.value=condition` / `:css.name.value=...`
+- Shortened to `..name`, `#name`, and `!name=string-value`:
+
+  ```
+  ..width=`100px`
+  #border-width=`4px`
+  !border-width=4px
+  #--a-css-var=`'${theCssVarValue}'`
+  ```
+
+> The value of `..` and `#` is a JS expression; the value of `!` is treated as a string.
+
+### `ZData.ss(s)`
+
+Style shorthand map; `ZData.ss` returns the full property name for a given abbreviation:
+
+```js
 ZData.ss = (s) => AShorthandMap[s] || s;
 ```
 
-### 3.4.6. !!! 特别注意 | !!! Warning:
+### Important notes
 
-#### 3.4.6.1. : :: @ . .. \#
+- The value after `: :: @ . .. #` is always a JS expression (a variable or a string quoted with `' " \``).
+- A `${...}` inside a non-bound attribute value is parsed into a string, equivalent to `` `...${...}...` ``.
+- `!` behaves like attributes containing `${}` and compiles to `:css.style-name=\`string-value\``.
 
-后面的值全部都是 js 表达式, 可以是 js 变量, 或者是字符串, 字符串要用 ' " ` 套住
+### `attr` modifier
 
-Attribute value is a js expression, supports js variable, or string, string must quoted with ' " `
+`:xxx.attr` sets a visible attribute; by default it sets a (hidden) property:
 
-#### 3.4.6.2. ${...}
+```html
+<tag :title.attr='...'></tag>
+```
 
-非绑定的属性值中含有 \${...}, 会自动解析成一个字符串, 相当于 \`...${...}...`
+`:xxx.attr === false` produces a boolean attribute. attr shorthand:
 
-builtin attributes with \${...} in their values, will be paused as a string expression, to \`...${...}...`
-
-#### 3.4.6.3. !
-
-! 与 含有 ${} 的属性值类似, 会自动解析成 :css.style-name=\`string-value`
-
-! will be compiled to :css.style-name=\`string-value`
-
-### 3.4.7. attr
-
-:xxx.attr 表示为可视 attribute 属性, 否则默认为不可见 prop 属性
-:xxx.attr will be attribute, or default are prop (property)
-
-:xxx.attr === false 表示为 boolean attribute 属性
-:xxx.attr === false will be boolean attribute
-
-#### 3.4.7.1. attr 简写 | attr shorthand
 ```
 :!tag-attr  -> :tag-attr.attr
 ::!tag-attr -> ::tag-attr.attr
 ```
-### 3.4.8. camel
 
-:xxx.camel 支持驼峰表示法
-:xxx.camel supports camel attributes or properties
+### `camel` modifier
 
+`:xxx.camel` supports camelCase attributes / properties:
+
+```
 ::value=propName, ::style.value=propName, ::css.value=propName
-  ```
-  其中 propName 只支持驼峰表示法, DOM 属性(包括 style)可以增加 .camel 修饰符
-  双向绑定默认在 change 中触发回写行为, 只有 input text 同时在 input 中触发回写
-  可以增加 .input / .change 强制在 input / change 中回写
-  支持 .trim / .number 修饰符
-  ```
-  ```
-  目前有些属性如 style.value 修改, 不会自动触发响应式, 需要在当前执行 el 执行 el.fireChange()
-  ```
-  ```
-  propName is camel only, DOM attribute/property(includes style) supports .camel modifier
-  dual-binding will fire change event default, only input type=text will fire input event default
-  .input / .change modifier will force the input / change event
-  .trim / .number modifier will deal the value to trim or number
-  ```
-  ```
-  style.value updated will not reactive automatically, must execute el.fireChange() manually in el
-  ```
-
-### 3.4.9. input type='radio'
 ```
+
+- `propName` is camelCase only; DOM attributes (including style) support the `.camel` modifier.
+- Two-way binding fires on the `change` event by default; only `input type=text` also fires on `input`.
+- Use `.input` / `.change` to force the corresponding event.
+- Supports `.trim` / `.number` modifiers.
+- Some properties (e.g. `style.value`) do not react automatically when changed; call `el.fireChange()` in
+  the current execution context.
+
+### `input type='radio'`
+
+```html
 ::checked=opt==this.value
-
-注: opt 是一个 data 内的属性变量名
-Note: opt is prop name in data
 ```
 
-## 3.5. 事件 | event
+> `opt` is a property name in data.
 
-@ 用来绑定事件, 支持 modifiers
-@ to bind events, supports modifiers
+---
 
-### 3.5.1. 全局 | Global modifier
+## class / style Shorthands
+
+| Marker | Meaning |
+| --- | --- |
+| `:xxx` | property binding |
+| `::xxx` | two-way binding |
+| `.name` | `:class.name` shorthand |
+| `..name` | `:style.name` shorthand |
+| `#name` | `:style.name` shorthand (JS expression) |
+| `!name` | `:style.name` shorthand (string value) |
+| `@event` | event binding |
+| `:*={...}` | dynamic props |
+| `@*={...}` | dynamic events |
+| `z-d-...` | custom directive |
+
+---
+
+## Atomic CSS
+
+> A signature z-data capability: a **Tailwind-like Atomic CSS rules engine** embedded in the framework,
+> zero dependency and zero build. The rule definitions and compiler live in the repo `css/` directory,
+> and the generated code is merged into `z-data.min.all.js`.
+
+### Why
+
+Writing lots of CSS classes is tedious, and introducing Tailwind normally requires a build step. z-data
+provides a set of **abbreviation rules** that compile atomic markers such as `p1`, `m2`, `h3`, `d-flex`,
+`c#f00`, `s:p0`, `hover=b#ff0` into CSS selectors and auto-inject them into
+`<style id="z-data-ss">` — out of the box, with no build step.
+
+### Inline usage (recommended)
+
+Use the shorthand attributes that map to `ZData.ss(name, value)` directly on elements — no JS required:
+
+```html
+<div p1 hover=p2 a-hover=p3 a^hover=p4 a+hover=p5px a~not-hover=m6pt after=p7 m8 mt9%></div>
+```
+
+- An empty property (e.g. `p1`) means "style = value".
+- Post-modifiers such as `hover=...`, `after=...` map to `:hover`, `:after` pseudo-classes.
+- Pre-modifiers such as `a-hover=...`, `a^hover=...`, `a+hover=...`, `a~not-hover=...` map to
+  parent / previous / sibling pseudo-classes.
+- `s:p0` means a `@media (min-width: 640px)` media query.
+
+### Rules cheatsheet
+
+| Group | Rules | Examples |
+| --- | --- | --- |
+| padding / margin | `pm` | `p0, m.1, pl2, mt3px, px4%`, vars `m--varname, py--sm, px--lg` |
+| max/min, sizing, line-height | `h/w/xh/nw/font/lh/gap/brad` | `h1, w2, xh100%, nw4%, font12px, lh2, gap2, brad2` |
+| left/top/right/bottom | `l/t/r/b` | `l0, t1, r2pt, b3px` |
+| opacity/order/z-index | `op/ord/z` | `op.1, ord2, z3` |
+| position/display/... | `pos/d/cs/v/ws/us/pe` | `pos-absolute, d-block, cs-pointer, ws-nowrap` |
+| overflow | `o/ox/oy` | `o-scroll, ox-visible, oy-hidden` |
+| content/color/background | `content/c/b` | `content-x, c#000, b#fff` |
+| media queries | `sm/md/lg/xl/2xl/print` | `s:p0` |
+| state pseudo-classes | `hover/focus/active/after/before/(first|last)` | `hover=b#ff0, m:focus=c#f50, l:after="content-x cs-move"` |
+| pre-modifier pseudo-classes | `a- / a^ / a+ / a~ / not-` | `a-hover=m1, parent^active=b#000, elder~hover=b#fff, prev+hover=c#fff` |
+| groups | `bd/bl/bt/br/bb/bg/a/al/font/flex/grid/mask` | `bd="style:bold; width:1px; color:red"` |
+
+### Programmatic API
+
+```js
+// Inject a block of CSS directly
+ZDataStyle.add({ '.foo': { color: '#f00' } });
+
+// Shorthand mapping
+ZData.ss('pos');   // "position"
+ZData.ss('brad');  // "border-radius"
+```
+
+The full rule definitions live in [`css/atomic-css-rules.txt`](./css/atomic-css-rules.txt), the compiler in
+[`css/rule-compiler.fun`](./css/rule-compiler.fun), and the runtime in [`css/z-css.js`](./css/z-css.js).
+
+---
+
+## Events
+
+`@` binds events with modifier support:
+
+```html
+<tag @click="doSomething()"></tag>
+```
+
+### Global modifiers
 
 ```
-camel     事件名驼峰表示法 | a-camel-name -> aCamelName
+camel     camelCase event name: a-camel-name -> aCamelName
 prevent   preventDefault
 stop      stopPropagation
-debounce  debounce mode, follow a time optional, such as
-          debounce.750ms, debounce.2s, default 250ms
+debounce  debounce mode, optional time: debounce.750ms, debounce.2s, default 250ms
 capture   capture mode
-once      once mode, run once only
+once      run once only
 passive   passive mode
 ```
 
-### 3.5.2. 范围 | Scope modifier
+### Scope modifiers
 
 ```
 self      tag only
@@ -359,7 +474,7 @@ window
 document
 ```
 
-### 3.5.3. 键鼠 | Keyboard and mouse modifier
+### Keyboard / mouse modifiers
 
 ```
 shift
@@ -368,210 +483,296 @@ alt
 meta      or cmd
 ```
 
-### 3.5.4. 键盘 | Keyboard modifier
+### Keyboard modifiers
+
 ```
-<key>     enter, escape, space, f1 etc., details refer to:
+<key>     enter, escape, space, f1 etc., details:
           https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key/Key_Values
 alias:  space: " ", slash: /, gt: >, eq: =
 ```
 
-### 3.5.5. 鼠标 | Mouse modifier
+### Mouse modifiers
+
 ```
 <button>  left, mid, right
 ```
-## 3.6. 动态属性/事件和自定义指令 | Dynamic props / events and custom directive
 
-### 3.6.1. 动态属性 | Dynamic props/attrs
+---
 
-    :*={...}
-    :*.attr={...}
+## Dynamic Props / Events & Custom Directives
 
-  e.g.:
+### Dynamic props
 
-    :*="{
-      min: '1',
-      max: '100'
-    }"
-
-### 3.6.2. 动态事件 | Dynamic events
-
-    @*={...}
-
-  e.g.:
-
-    @*="{
-      input: 'console.log(event)',
-      keydown: 'console.log(event)'
-    }"
-
-### 3.6.3. 自定义指令 | Custom directive
-
-    z-d-...=...
-
-  e.g.:
-
-    z-d-rules-of-validate="[
-      val => !!val || 'Name is required!',
-      val => val.length > 5 || 'The field need 5 or more characters',
-    ]"
-
-  会翻译成调用如下形式的函数 | will be reformed and apply to
-
-    rulesOfValidate({
-      e: el,
-      v: val, // attr value of z-d-rules-of-validate
-      m: modifiers
-    })
-
-## 3.7. 变量 | Variables
-
-### 3.7.1. $el
-
-\$el 组件根节点
-$el z-data root element
-
-### 3.7.2. \$el.$data
-
-\$el.\$data 组件的包装 data 对象
-\$el.\$data the z-data data object
-
-### 3.7.3. ZData.nobserve (default false)
-
-```
-no observe DOM for dynamic creating z-data node
-  use ZData.loadHTML(), so observe DOM is not needed.
+```html
+:*={...}
+:*.attr={...}
 ```
 
-## 3.8. 函数 | Function
+Example:
 
-### 3.8.1. ZData.proxy()
+```html
+<tag :*="{
+  min: '1',
+  max: '100'
+}"></tag>
+```
 
-在 z-data 获取 data 数据时, 用 ZData.proxy() 包装返回, 以使数据获得响应式
+### Dynamic events
 
-Reactive to the z-data data object, return ZData.proxy() wrapper, and it will reactive when change manual
+```html
+@*={...}
+```
 
-### 3.8.2. ZData.loadHTML(html, p, before, args)
+Example:
 
-动态加载 html, p - 需要插入的父节点(默认 body), before - 需要插入该子节点之前
+```html
+<tag @*="{
+  input: 'console.log(event)',
+  keydown: 'console.log(event)'
+}"></tag>
+```
 
-Dynamic load html, p - the parent element(default body), before - insert before
+### Custom directives
 
-* html 内含有 script 的, 需要用此种方式加载, 否则可以用 :html=... 的方式加载
-* html have script, must run loadHTML. Or you can use :html=... to load html properly
+```html
+z-d-...=...
+```
 
-### 3.8.3. el.fireChange()
+For example `z-d-rules-of-validate` compiles into a call to `rulesOfValidate({e: el, v: val, m: modifiers})`:
 
-在 z-data 之外修改节点 style, 如果是双向绑定, 需要调用该节点的 .fireChange()
-Change el style out of z-data, for dual-binding, needs to call .fireChange()
+```html
+<tag z-d-rules-of-validate="[
+  val => !!val || 'Name is required!',
+  val => val.length > 5 || 'The field need 5 or more characters',
+]"></tag>
+```
 
-### 3.8.4. $emit(el, name, detail)
+```js
+rulesOfValidate({
+  e: el,
+  v: val, // attr value of z-d-rules-of-validate
+  m: modifiers
+})
+```
 
-向 DOM 节点 el 发出名为 name 的事件, 携带 detail 参数
-Dispatch an event (name) with detail param to el DOM Element 
+---
 
-### 3.8.5. ZData.deb(fn, ms)
+## Variables
 
-延迟运行
-Debounce
+### `$el`
 
-## 3.9. 组件 | Component
+The component root element.
 
-### 3.9.1. z-comp
+### `$el.$data`
 
-z-comp 为 ZData 组件
-z-comp is a ZData component
+The wrapped data object of the component.
+
+### `ZData.nobserve` (default false)
+
+Disables DOM observation (for dynamically created z-data nodes you use `ZData.loadHTML()`, so observing
+the DOM is usually not needed):
+
+```js
+ZData.nobserve = true;
+```
+
+---
+
+## Functions & API
+
+### `ZData.proxy()`
+
+Wrap the data returned by z-data with `ZData.proxy()` to make it reactive:
+
+```js
+return ZData.proxy({
+  // some reactive data
+});
+```
+
+### `ZData.loadHTML(html, p, before, args)`
+
+Dynamically load html; `p` is the parent element (default body), `before` the insert position:
+
+- html containing `<script>` must be loaded this way; otherwise `:html=...` works.
+
+```js
+ZData.loadHTML(html, parentElement, beforeElement, args);
+```
+
+### `el.fireChange()`
+
+When you modify a node's style outside z-data and it is two-way bound, call `.fireChange()` to trigger updates.
+
+### `$emit(el, name, detail)`
+
+Dispatch an event named `name` to DOM element `el`, carrying `detail`.
+
+```js
+$emit(el, 'my-event', { any: 'detail' });
+```
+
+### `ZData.deb(fn, ms)`
+
+Debounce helper.
+
+```js
+ZData.deb(fn, 250);
+```
+
+### Others
+
+- `ZData.start()`: manual startup.
+- `ZData.on(name, fn)` / `ZData.call(name, args)`: pluggable event hooks.
+
+---
+
+## Components (z-comp)
+
+### Definition
 
 ```html
 <tag z-comp=...></tag>
 ```
 
-### 3.9.2. 组件地址 | z-comp URL
+### Component URL
 
-z-comp 可以是一个 ./ 相对路径, 或者是一个 http(s): 的网络路径
-z-comp may equal a ./ relative path, or a http(s): resource
+`z-comp` can be a `./` relative path or an `http(s):` resource:
 
 ```html
 <tag z-comp=./z-comp-2.html></tag>
 <tag z-comp=https://funlang.org/zdata/test/z-comp-2.html></tag>
 ```
-z-comp 还可以是一个 Promise 函数, 用来加载组件代码
-z-comp may be a Promise function, then return a z-comp code
+
+It can also be a Promise function that returns component code:
 
 ```html
 <tag z-comp="load_z_comp('z-comp-2')"></tag>
 ```
 
-### 3.9.3. 组件加载器 | z-comp loader ZData.get
+### Loader `ZData.get` (z:// protocol)
 
-z-comp 支持 z:// 协议插件, ZData.get 函数存在时, z:// 插件生效
-z-comp supports z:// protocol plugin, ZData.get is exists, z:// will be work
+When `ZData.get` exists, the `z://` protocol plugin works. `ZData.get` is a Promise function that returns
+the part after something like `fetch(url).then(res => res.text())`:
 
+```js
+document.addEventListener("DOMContentLoaded", () => setTimeout(() => ZData.get = ...));
 ```
-注意: ZData.get 是一个 Promise 函数, 返回类似于 fetch(url).then(res => res.text()) 之后的部分
-```
-```
-Note: ZData.get is a Promise function, return like fetch(url).then(res => res.text()) rest part
-```
-```
-定义并加载插件:
-document.addEventListener("DOMContentLoaded", () => setTimeout(() => ZData.get = ...))
-
-应用 ZData.get 加载 table-v1.5.2 组件
-<z- z-comp=z://table-v1.5.2></z->
-```
-```
-define and load the plugin:
-document.addEventListener("DOMContentLoaded", () => setTimeout(() => ZData.get = ...))
-
-and apply ZData.get to load table-v1.5.2 component
-<z- z-comp=z://table-v1.5.2></z->
-```
-
-### 3.9.4. 组件占位符 | z-comp placeholder
-
-z-comp 可以选择保留 / 删除组件占位符, z-xxx 或者含有 del 属性的, 删除占位符
-z-comp supports keep / remove the placeholder tag, z-xxx or del attribute, then remove itself
 
 ```html
-remove the placeholder tag:
-<z-comp  z-comp=https://funlang.org/zdata/test/z-comp-2.html></z-comp>
+<z- z-comp=z://table-v1.5.2></z->
+```
+
+### Placeholder
+
+`z-comp` can keep or remove its placeholder tag. A `z-xxx` tag, or one carrying a `del` attribute, is removed:
+
+```html
+<z-comp z-comp=https://funlang.org/zdata/test/z-comp-2.html></z-comp>
 <div del z-comp=https://funlang.org/zdata/test/z-comp-2.html></div>
 ```
+
+Keep the placeholder:
+
 ```html
-keep the placeholder tag:
 <div z-comp=https://funlang.org/zdata/test/z-comp-2.html></div>
 ```
 
-### 3.9.5. 组件参数 | z-comp args
+### Arguments
 
 ```html
 <tag z-comp=... args=...></tag>
 ```
-在组件内部, 用 args.xxx 来使用传进来的参数, 形如:
-and use args.xxx to get the args props, e.g.:
+
+Inside the component, use `args.xxx` to access passed arguments:
+
 ```html
 <div z-data @mouseover.document=$el.textContent=event.target&&(event.target.title||(event.target.closest('[title]')||{}).title)||''
 #color=args.color #background=args.bgcolor !height=100% !padding=8px
-></div> 
+></div>
 ```
 
-### 3.9.6. z-comp demo:
-* https://codepen.io/funlang/pen/ExZBPJL
-* https://codepen.io/funlang/pen/RwKzaOo
+### Demos
 
-# 4. 浏览器兼容性 | Browser compatibles
+- <https://codepen.io/funlang/pen/ExZBPJL>
+- <https://codepen.io/funlang/pen/RwKzaOo>
 
--  `z-data.js`, `z-data.min.js`
+---
+
+## z-json Utilities
+
+`z-data.min.all.js` additionally bundles a JSON / CSS conversion toolkit (from `css/z-css.js`):
+
+- `qs2json(str, dot, defValue, regex)`: query-string / key-value string to JSON.
+- `json2qs(obj, and, eq, dot, cb)`: JSON to query-string.
+- `css2json(str)`: CSS string to JSON.
+- `json2css(obj, level)`: JSON to CSS, supports nesting (including at-rules such as `@media`).
+- `ZJson.onStringify`: serialization hook.
+
+These are great for configuration-driven UI, visual designers, and styling-data serialization.
+
+---
+
+## z-data studio (z-pen)
+
+Online IDE for creating / debugging / previewing z-data code, apps and components:
+
+- <https://funlang.org/z-data/>
+
+---
+
+## Browser Compatibility
+
+- `z-data.js`, `z-data.min.js`
   ```
   2017: Chrome 61, Firefox 55, Opera 48, Safari 11, iOS 11, Android 8
   ```
 
--  `z-data.min.es2015.js`, `z-data.min.all.js`
+- `z-data.min.es2015.js`, `z-data.min.all.js`
   ```
   2016: Chrome 49, Firefox 44, Opera 36, Safari 10, iOS 10, Android 7
   ```
 
-# 5. 加入我们 | JOIN US
+---
 
-欢迎加入 z-data 项目, 一起工作, Enjoy!
-Welcome to join z-data project, a front-end framework for future, Enjoy!
+## Project Structure
+
+```
+z-data/
+├── README.md            # English docs (default)
+├── README-cn.md         # Chinese docs
+├── hello-world.html     # Minimal example
+├── src/
+│   └── z-data.js        # Core framework source
+├── css/                 # Atomic CSS subsystem
+│   ├── README.md        # Atomic CSS rules doc
+│   ├── atomic-css-rules.txt  # Rule definitions (BNF / regex)
+│   ├── rule-compiler.fun     # Rule compiler (written in funlang)
+│   └── z-css.js         # Runtime (ZData.ss / ZDataStyle)
+├── www/                 # z-data studio site assets
+├── z-pen/               # Studio build & tooling scripts
+├── dist/                # Build artifacts
+├── CHANGE.txt           # Changelog
+├── package.json
+└── LICENSE
+```
+
+---
+
+## Performance
+
+z-data has no virtual DOM; it operates directly on the H5 DOM and reuses keys in `template for`, so it
+performs very well on large list insert / update scenarios (the project has participated in
+js-framework-benchmark comparisons since its early days).
+
+---
+
+## Join Us
+
+Welcome to join the z-data project. Enjoy!
+
+---
+
+## License
+
+[MIT](./LICENSE)
