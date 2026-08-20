@@ -31,7 +31,7 @@ MINW      = {sm: 640, s: 640, md: 768, m: 768, lg: 1024, l: 1024, xl: 1280, '2xl
 # left/top/right/bottom
 (side LTRB) (num N) [unit U] = {side}:{NUMS(num,unit)}
 # opacity/order/z-index
-(ooz OOZ) (num N) = {oz}:{/^--/.test(num) ? `var(${num})` : num > 1 && ooz == 'op' ? num / 100 : num}
+(ooz OOZ) (num N) = {ooz}:{/^--/.test(num) ? `var(${num})` : num > 1 && ooz == 'op' ? num / 100 : num}
 # position/display/overflow
 (pos POS) - (value SS) = {pos}:{value}
 (of OF) [xy x|y] - (value S) = {of}[-xy]:{value}
@@ -53,3 +53,7 @@ MINW      = {sm: 640, s: 640, md: 768, m: 768, lg: 1024, l: 1024, xl: 1280, '2xl
 # 3. attribute=value, expresses a set of group=style-and-value groups, e.g.
 #    bg="... ...", animate="... ..."
 #
+
+media = ((?<media>sm?|md?|lg?|xl|[2x]xl|print):)?
+state = ((?<before>(?!not)\w+)(?<to>[-+~\^]))?(?<not>not-)?(?<after>hover|focus(-\w+)?|active|after|before|(first|last)(-\w+)*)
+group = (?<group>bd|bl|bt|br|bb|bg|a|al|font|flex|grid|mask)
