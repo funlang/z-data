@@ -110,6 +110,4 @@ Transfer: vue `v-pre`; alpine `x-ignore`;
 
 - `key=v.id` (pit.key-nil)
 
-## Pitfalls
-
 ```

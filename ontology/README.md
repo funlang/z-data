@@ -72,6 +72,7 @@ node ontology/tools/mcp-server.mjs         # MCP server over stdio
 node ontology/smoke/run.mjs --all          # reference tasks: 7/7
 node ontology/tools/check-version.mjs      # package.json must match the tag
 node ontology/tools/browser-check.mjs      # repeat the examples in Chromium
+node ontology/tools/check-reflection.mjs   # audit the reflection tables in Chromium
 ```
 
 Typical output:
@@ -120,6 +121,8 @@ expandos; write `:tab-index.camel` or `.attr`. `value`, `checked` and
 `tools/browser-check.mjs` runs every runnable example in real Chromium with
 the same assertions. It is the machine reference for the reflection table,
 class token validation and style serialization, and CI runs it on every push.
+`tools/check-reflection.mjs` reads the five tables in `dom.mjs` and probes each
+entry in Chromium, so a hand-edited table cannot silently drift. CI runs both.
 
 Search is CJK-aware: a Chinese query such as `双向绑定` is also indexed as its
 overlapping bigrams, so it matches `双向` and `绑定`. The level-0 spine is used

@@ -7,6 +7,7 @@
     * CJK bigram search; level-0 spine only for empty queries
     * version/size from one source; CI build --check + smoke
     * Chromium cross-check (92/92); version/tag check; package 4.0.1
+    * reflection-table audit in Chromium; per-interface FORM_ATTRS; CI cache
 
 2026-05-30/31
   * observe()

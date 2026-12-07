@@ -218,13 +218,15 @@ export function context(o, task = "", budget = 4000, detail = 1) {
     included.add(c.id);
   }
   if (budget >= 2000) {
-    out += "## Pitfalls\n\n";
+    const heading = "## Pitfalls\n\n";
+    let lines = "";
     for (const c of o.concepts) {
       if (c.type === "pitfall" && !included.has(c.id)) {
         const line = `- \`${cardOf(c)}\` (${c.id}): ${c.summary}\n`;
-        if (out.length + line.length <= budget) out += line;
+        if (out.length + heading.length + lines.length + line.length <= budget) lines += line;
       }
     }
+    if (lines) out += heading + lines;
   }
   return out;
 }

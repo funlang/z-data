@@ -31,6 +31,7 @@
     "ontology-mcp": "node ontology/tools/mcp-server.mjs",
     "ontology-smoke": "node ontology/smoke/run.mjs --all",
     "ontology-browser": "node ontology/tools/browser-check.mjs",
+    "ontology-reflection": "node ontology/tools/check-reflection.mjs",
     "ontology-version": "node ontology/tools/check-version.mjs"
   },
   "version": "4.0.1"

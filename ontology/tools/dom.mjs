@@ -37,9 +37,15 @@ const REFLECTED_STRINGS = [
 
 const REFLECTED_BOOLEANS = ["hidden"];
 
-const FORM_CONTROLS = new Set([
-  "input", "button", "select", "textarea", "fieldset", "optgroup", "option",
-]);
+const FORM_ATTRS = {
+  input: ["disabled", "required", "readOnly", "multiple", "autofocus"],
+  button: ["disabled", "autofocus"],
+  select: ["disabled", "required", "multiple", "autofocus"],
+  textarea: ["disabled", "required", "readOnly", "autofocus"],
+  fieldset: ["disabled"],
+  optgroup: ["disabled"],
+  option: ["disabled"],
+};
 
 const TAG_STRINGS = {
   a: ["href", "target", "rel", "hreflang", "download", "type"],
@@ -47,7 +53,7 @@ const TAG_STRINGS = {
   link: ["href", "rel", "type", "media", "sizes", "as"],
   img: ["src", "alt", "srcset", "sizes", "width", "height", "loading"],
   source: ["src", "srcset", "sizes", "type", "media"],
-  script: ["src", "type", "crossorigin"],
+  script: ["src", "type", "crossOrigin"],
   iframe: ["src", "name", "width", "height"],
   form: ["action", "method", "target", "name", "autocomplete", "enctype"],
   input: ["name", "placeholder", "min", "max", "step", "pattern", "accept"],
@@ -59,17 +65,17 @@ const TAG_STRINGS = {
   video: ["src", "poster", "preload", "width", "height"],
   blockquote: ["cite"],
   q: ["cite"],
-  del: ["cite", "datetime"],
-  ins: ["cite", "datetime"],
-  time: ["datetime"],
+  del: ["cite", "dateTime"],
+  ins: ["cite", "dateTime"],
+  time: ["dateTime"],
 };
 
 const TAG_BOOLEANS = {
   details: ["open"],
   dialog: ["open"],
   script: ["async", "defer"],
-  audio: ["controls", "loop", "muted", "autoplay"],
-  video: ["controls", "loop", "muted", "autoplay"],
+  audio: ["controls", "loop", "autoplay"],
+  video: ["controls", "loop", "autoplay"],
 };
 
 function reflect(el, name, boolean) {
@@ -392,10 +398,8 @@ class Element extends Node {
     for (const name of REFLECTED_BOOLEANS) reflect(this, name, true);
     for (const name of TAG_STRINGS[this.localName] || []) reflect(this, name, false);
     for (const name of TAG_BOOLEANS[this.localName] || []) reflect(this, name, true);
-    if (FORM_CONTROLS.has(this.localName)) {
-      for (const name of ["disabled", "required", "readOnly", "multiple", "autofocus"]) {
-        reflect(this, name, true);
-      }
+    for (const name of FORM_ATTRS[this.localName] || []) {
+      reflect(this, name, true);
     }
     this._events = new Map();
     this.classList = new ClassList(this);

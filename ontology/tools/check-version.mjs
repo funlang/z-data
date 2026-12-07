@@ -37,7 +37,14 @@ if (!tag) {
 
 const tagVersion = tag.replace(/^v/, "");
 if (tagVersion !== pkgVersion) {
-  console.error(`version: tag ${tag} != package.json ${pkgVersion}`);
-  process.exit(1);
+  const message = `version: tag ${tag} != package.json ${pkgVersion}`;
+  if (process.env.GITHUB_REF_TYPE === "tag") {
+    console.error(message);
+    process.exit(1);
+  }
+  // A version bump can land on main before its tag. Warn there, but still
+  // fail a tag build, where the mismatch would ship a stale version.
+  console.warn(message + " (warning on a branch build)");
+  process.exit(0);
 }
 console.log(`version: ${tag} == package.json ${pkgVersion}`);

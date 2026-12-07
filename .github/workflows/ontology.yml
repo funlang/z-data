@@ -30,6 +30,13 @@ jobs:
           node-version: "20"
       - name: Check tag matches package.json
         run: node ontology/tools/check-version.mjs
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
       - name: Install browser dependencies
         run: |
           npm install --no-audit --no-fund
@@ -40,5 +47,7 @@ jobs:
         run: node ontology/smoke/run.mjs --all
       - name: Cross-check every example in Chromium
         run: node ontology/tools/browser-check.mjs
+      - name: Audit the reflection tables in Chromium
+        run: node ontology/tools/check-reflection.mjs
       - name: Fail on stale generated artifacts
         run: git diff --exit-code -- ontology/dist
