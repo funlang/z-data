@@ -1,6 +1,6 @@
 # z-data card
 
-z-data 2.2.0, ontology v0.2.0.
+z-data 4.0.1, ontology v0.2.0.
 
 ## Syntax
 
@@ -119,7 +119,7 @@ ZData.loadHTML('<div z-data="args=>({v:args.x})" :text=v></div>', document.body,
 ```html
 <div z-data="{c:'red'}"><b :style={color:c}></b><i :style="'font-size:12px'"></i></div>
 ```
-- `<a :href=u :title=t>go</a>` (binding.reflected-props): Some DOM properties are reflected: assigning the property also writes the attribute. Reflection is per element interface: `title`, `id`, `lang`, `dir` and `hidden` on every element; `href` on `<a>`; `src` and `alt` on `<img>`; `disabled`, `required` and `readonly` on form controls. `:title=t` already produces `title="..."`; no `.attr` is needed.
+- `<a :href=u :title=t>go</a>` (binding.reflected-props): Some DOM properties are reflected: assigning the property also writes the attribute. Reflection uses the IDL name and belongs to the element interface: `title`, `id`, `lang`, `dir`, `hidden` everywhere; `href` on `<a>`; `src`/`alt` on `<img>`; `disabled`/`required`/`readOnly` on form controls. HTML lowercases attribute names, so the four camelCase IDL names need hyphenated `.camel`: `:tab-index.camel`, `:content-editable.camel`, `:access-key.camel`, `:read-only.camel`. Without it, the lowercase name is an expando; use `.attr` if you cannot write the hyphenated form.
 
 ```html
 <div z-data="{t:'hi'}"><b :title=t></b></div>
@@ -391,12 +391,12 @@ ZDataStyle.add({'.foo': {color: 'red'}});
 ```html
 <div z-data="{}"><b :text=Ada></b></div>
 ```
-- `:title=t (attr) vs :value=v (no attr)` (pit.attr-vs-property): `:name=expr` writes the DOM property. Reflect only where the element interface defines it: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. State names (`value`, `checked`, `selected`) never reflect, and `:disabled` on a generic `<b>` is just an expando. Add `.attr` when the attribute itself must exist.
+- `:title=t (attr) vs :value=v (no attr)` (pit.attr-vs-property): `:name=expr` writes the DOM property named exactly as written. Reflect only where the element interface defines that IDL name: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. Lowercase `tabindex`/`contenteditable`/`accesskey`/`readonly` are expandos: write `:tab-index.camel` or `.attr`. State names (`value`, `checked`, `selected`) never reflect. Add `.attr` when the attribute itself must exist.
 
 ```html
 <div z-data="{t:'hi',v:'x'}"><b :title=t></b><input :value=v></div>
 ```
-- `:class="['a',{b:true}]"` (pit.class-array-object): An array passed to `:class` is treated as a list of class names. A nested object becomes `[object Object]`; use an object of conditions instead.
+- `:class="['a',{b:true}]"` (pit.class-array-object): An array passed to `:class` is treated as a list of class names, not merged. A nested object becomes `[object Object]`; use an object of conditions instead. In Chromium the invalid token throws `InvalidCharacterError` and aborts the render, so the failure is louder than this shim shows.
 
 ```html
 <div z-data="{}" :class="['a',{b:true},'c']"></div>

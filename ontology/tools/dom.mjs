@@ -31,8 +31,8 @@ const ENTITIES = {
 // `selected` are deliberately absent: they never reflect, which is why `.attr`
 // exists. See ontology/data/z-data.ontology.mjs: binding.reflected-props.
 const REFLECTED_STRINGS = [
-  "title", "lang", "dir", "accesskey", "contenteditable", "spellcheck",
-  "tabindex", "draggable",
+  "title", "lang", "dir", "accessKey", "contentEditable", "spellcheck",
+  "tabIndex", "draggable",
 ];
 
 const REFLECTED_BOOLEANS = ["hidden"];
@@ -276,6 +276,14 @@ class ClassList {
   constructor(el) {
     this.el = el;
   }
+  _assert(name) {
+    name = String(name);
+    if (name === "" || /[\t\n\f\r ]/.test(name)) {
+      const err = new Error(`InvalidCharacterError: ${JSON.stringify(name)} is not a valid token`);
+      err.name = "InvalidCharacterError";
+      throw err;
+    }
+  }
   _set() {
     const v = this.el.getAttribute("class") || "";
     return new Set(v.split(/\s+/).filter(Boolean));
@@ -285,11 +293,13 @@ class ClassList {
   }
   add(...names) {
     const set = this._set();
-    for (const n of names) if (n !== "") set.add(String(n));
+    for (const n of names) this._assert(n);
+    for (const n of names) set.add(String(n));
     this._write(set);
   }
   remove(...names) {
     const set = this._set();
+    for (const n of names) this._assert(n);
     for (const n of names) set.delete(String(n));
     this._write(set);
   }
@@ -315,22 +325,28 @@ class Style {
     return new Proxy(this, {
       get(target, key) {
         if (key in target) return typeof target[key] === "function" ? target[key].bind(target) : target[key];
-        return target.props.get(String(key)) || "";
+        return target.props.get(target._key(key)) || "";
       },
       set(target, key, value) {
         if (key === "cssText") return target._setCssText(value);
-        target.props.set(String(key), value == null ? "" : String(value));
+        target.props.set(target._key(key), value == null ? "" : String(value));
         target._sync();
         return true;
       },
     });
   }
+  // CSSStyleDeclaration exposes both `fontSize` and `font-size`; store one
+  // canonical hyphenated key so reads and writes agree in either spelling.
+  _key(name) {
+    name = String(name);
+    return name.startsWith("--") ? name : name.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase());
+  }
   setProperty(name, value) {
-    this.props.set(String(name), value == null ? "" : String(value));
+    this.props.set(this._key(name), value == null ? "" : String(value));
     this._sync();
   }
   removeProperty(name) {
-    this.props.delete(String(name));
+    this.props.delete(this._key(name));
     this._sync();
   }
   _setCssText(value) {
@@ -350,7 +366,7 @@ class Style {
     }
   }
   getPropertyValue(name) {
-    return this.props.get(String(name)) || "";
+    return this.props.get(this._key(name)) || "";
   }
   get cssText() {
     return [...this.props]
@@ -377,7 +393,7 @@ class Element extends Node {
     for (const name of TAG_STRINGS[this.localName] || []) reflect(this, name, false);
     for (const name of TAG_BOOLEANS[this.localName] || []) reflect(this, name, true);
     if (FORM_CONTROLS.has(this.localName)) {
-      for (const name of ["disabled", "required", "readonly", "multiple", "autofocus"]) {
+      for (const name of ["disabled", "required", "readOnly", "multiple", "autofocus"]) {
         reflect(this, name, true);
       }
     }

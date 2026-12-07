@@ -221,11 +221,13 @@ export default {
       examples: [
         {
           code: `<div z-data="{w:'10px'}" #width=w ..height=\`20px\`></div>`,
-          expectHtml: [`width:10px`, `height:20px`],
+          setup: `const el=document.body.querySelector('div'); console.log(el.style.width, el.style.height);`,
+          expectLog: "10px 20px",
         },
         {
           code: `<div z-data="{}" !width=10px></div>`,
-          expectHtml: [`width:10px`],
+          setup: `console.log(document.body.querySelector('div').style.width);`,
+          expectLog: "10px",
         },
       ],
     },
@@ -448,7 +450,8 @@ export default {
       examples: [
         {
           code: `<div z-data="{c:'red'}"><b :style={color:c}></b><i :style="'font-size:12px'"></i></div>`,
-          expectHtml: [`style="color:red"`, `style="font-size:12px"`],
+          setup: `const b=document.body.querySelector('b'), i=document.body.querySelector('i'); console.log(b.style.color, i.style.fontSize);`,
+          expectLog: "red 12px",
         },
       ],
     },
@@ -457,7 +460,7 @@ export default {
       type: "binding",
       name: "Reflected properties",
       summary:
-        "Some DOM properties are reflected: assigning the property also writes the attribute. Reflection is per element interface: `title`, `id`, `lang`, `dir` and `hidden` on every element; `href` on `<a>`; `src` and `alt` on `<img>`; `disabled`, `required` and `readonly` on form controls. `:title=t` already produces `title=\"...\"`; no `.attr` is needed.",
+        "Some DOM properties are reflected: assigning the property also writes the attribute. Reflection uses the IDL name and belongs to the element interface: `title`, `id`, `lang`, `dir`, `hidden` everywhere; `href` on `<a>`; `src`/`alt` on `<img>`; `disabled`/`required`/`readOnly` on form controls. HTML lowercases attribute names, so the four camelCase IDL names need hyphenated `.camel`: `:tab-index.camel`, `:content-editable.camel`, `:access-key.camel`, `:read-only.camel`. Without it, the lowercase name is an expando; use `.attr` if you cannot write the hyphenated form.",
       level: 1,
       tags: ["binding", "attribute"],
       card: `<a :href=u :title=t>go</a>`,
@@ -489,6 +492,16 @@ export default {
           code: `<div z-data="{off:true}"><button :disabled=off>go</button></div>`,
           setup: `console.log(document.body.querySelector('button').hasAttribute('disabled'));`,
           expectLog: "true",
+        },
+        {
+          code: `<div z-data="{v:5}"><b :tabindex=v>x</b></div>`,
+          setup: `console.log(document.body.querySelector('b').hasAttribute('tabindex'));`,
+          expectLog: "false",
+        },
+        {
+          code: `<div z-data="{v:5}"><b :tab-index.camel=v>x</b></div>`,
+          setup: `const b=document.body.querySelector('b'); console.log(b.hasAttribute('tabindex'), b.tabIndex);`,
+          expectLog: "true 5",
         },
       ],
     },
@@ -1722,7 +1735,7 @@ dist/z-data.min.all.js
       type: "pitfall",
       name: "Property is not always attribute",
       summary:
-        "`:name=expr` writes the DOM property. Reflect only where the element interface defines it: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. State names (`value`, `checked`, `selected`) never reflect, and `:disabled` on a generic `<b>` is just an expando. Add `.attr` when the attribute itself must exist.",
+        "`:name=expr` writes the DOM property named exactly as written. Reflect only where the element interface defines that IDL name: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. Lowercase `tabindex`/`contenteditable`/`accesskey`/`readonly` are expandos: write `:tab-index.camel` or `.attr`. State names (`value`, `checked`, `selected`) never reflect. Add `.attr` when the attribute itself must exist.",
       level: 1,
       tags: ["pitfall", "binding"],
       card: `:title=t (attr) vs :value=v (no attr)`,
@@ -1746,7 +1759,7 @@ dist/z-data.min.all.js
       type: "pitfall",
       name: "Class arrays do not merge objects",
       summary:
-        "An array passed to `:class` is treated as a list of class names. A nested object becomes `[object Object]`; use an object of conditions instead.",
+        "An array passed to `:class` is treated as a list of class names, not merged. A nested object becomes `[object Object]`; use an object of conditions instead. In Chromium the invalid token throws `InvalidCharacterError` and aborts the render, so the failure is louder than this shim shows.",
       level: 1,
       tags: ["pitfall", "class"],
       card: `:class="['a',{b:true}]"`,
@@ -1756,8 +1769,9 @@ dist/z-data.min.all.js
       examples: [
         {
           code: `<div z-data="{}" :class="['a',{b:true},'c']"></div>`,
-          expectHtml: [`class="a [object Object] c"`],
+          expectError: true,
           kind: "bad",
+          note: "Chromium and the shim both throw InvalidCharacterError for the `[object Object]` token.",
         },
       ],
     },

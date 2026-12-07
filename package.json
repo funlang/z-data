@@ -13,6 +13,7 @@
   "main": "dist/z-data.min.js",
   "dependencies": {},
   "devDependencies": {
+    "playwright": "^1.49.1",
     "uglify-js": "^3.13.5"
   },
   "scripts": {
@@ -28,7 +29,9 @@
     "ontology-check": "node ontology/tools/build.mjs --check",
     "ontology-explain": "node ontology/tools/explain.mjs",
     "ontology-mcp": "node ontology/tools/mcp-server.mjs",
-    "ontology-smoke": "node ontology/smoke/run.mjs --all"
+    "ontology-smoke": "node ontology/smoke/run.mjs --all",
+    "ontology-browser": "node ontology/tools/browser-check.mjs",
+    "ontology-version": "node ontology/tools/check-version.mjs"
   },
-  "version": "2.2.0"
+  "version": "4.0.1"
 }

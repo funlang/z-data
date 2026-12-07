@@ -1,6 +1,6 @@
 # z-data card
 
-z-data 2.2.0, ontology v0.2.0.
+z-data 4.0.1, ontology v0.2.0.
 
 ## Quick start
 

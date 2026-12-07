@@ -112,13 +112,8 @@ export function haystack(c) {
 }
 
 export function score(c, q, ws) {
-  if (!q) {
-    let spine = c.level === 0 ? 2 : 0;
-    if (c.type === "pitfall") spine += 1;
-    return spine;
-  }
+  if (!q) return c.level === 0 ? 2 : 0;
   let result = 0;
-  if (c.type === "pitfall") result += 1;
   const id = c.id.toLowerCase();
   const hay = haystack(c);
   if (id.includes(q.toLowerCase())) result += 12;

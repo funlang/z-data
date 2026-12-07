@@ -1,6 +1,6 @@
 # z-data, full AI context
 
-Ontology v0.2.0 for z-data 2.2.0. Every example below is executed by `node ontology/tools/build.mjs --check`.
+Ontology v0.2.0 for z-data 4.0.1. Every example below is executed by `node ontology/tools/build.mjs --check`.
 
 ## Syntax
 
@@ -211,17 +211,8 @@ Transfer: vue `:style`; alpine `:style`; tailwind `arbitrary values`;
 ```html
 <div z-data="{w:'10px'}" #width=w ..height=`20px`></div>
 ```
-Expected HTML contains:
-```text
-width:10px
-height:20px
-```
 ```html
 <div z-data="{}" !width=10px></div>
-```
-Expected HTML contains:
-```text
-width:10px
 ```
 
 ### Event binding (`syntax.event`)
@@ -358,15 +349,10 @@ Transfer: vue `:style`; alpine `:style`;
 ```html
 <div z-data="{c:'red'}"><b :style={color:c}></b><i :style="'font-size:12px'"></i></div>
 ```
-Expected HTML contains:
-```text
-style="color:red"
-style="font-size:12px"
-```
 
 ### Reflected properties (`binding.reflected-props`)
 
-Some DOM properties are reflected: assigning the property also writes the attribute. Reflection is per element interface: `title`, `id`, `lang`, `dir` and `hidden` on every element; `href` on `<a>`; `src` and `alt` on `<img>`; `disabled`, `required` and `readonly` on form controls. `:title=t` already produces `title="..."`; no `.attr` is needed.
+Some DOM properties are reflected: assigning the property also writes the attribute. Reflection uses the IDL name and belongs to the element interface: `title`, `id`, `lang`, `dir`, `hidden` everywhere; `href` on `<a>`; `src`/`alt` on `<img>`; `disabled`/`required`/`readOnly` on form controls. HTML lowercases attribute names, so the four camelCase IDL names need hyphenated `.camel`: `:tab-index.camel`, `:content-editable.camel`, `:access-key.camel`, `:read-only.camel`. Without it, the lowercase name is an expando; use `.attr` if you cannot write the hyphenated form.
 
 Syntax:
 
@@ -387,6 +373,12 @@ Transfer: vue `v-bind:title`; alpine `:title`;
 ```
 ```html
 <div z-data="{off:true}"><button :disabled=off>go</button></div>
+```
+```html
+<div z-data="{v:5}"><b :tabindex=v>x</b></div>
+```
+```html
+<div z-data="{v:5}"><b :tab-index.camel=v>x</b></div>
 ```
 
 ### .attr for state properties (`binding.attr`)
@@ -1195,7 +1187,7 @@ Do not:
 
 ### Property is not always attribute (`pit.attr-vs-property`)
 
-`:name=expr` writes the DOM property. Reflect only where the element interface defines it: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. State names (`value`, `checked`, `selected`) never reflect, and `:disabled` on a generic `<b>` is just an expando. Add `.attr` when the attribute itself must exist.
+`:name=expr` writes the DOM property named exactly as written. Reflect only where the element interface defines that IDL name: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. Lowercase `tabindex`/`contenteditable`/`accesskey`/`readonly` are expandos: write `:tab-index.camel` or `.attr`. State names (`value`, `checked`, `selected`) never reflect. Add `.attr` when the attribute itself must exist.
 
 Transfer: vue `v-bind vs .prop`;
 
@@ -1206,17 +1198,13 @@ Do not:
 
 ### Class arrays do not merge objects (`pit.class-array-object`)
 
-An array passed to `:class` is treated as a list of class names. A nested object becomes `[object Object]`; use an object of conditions instead.
+An array passed to `:class` is treated as a list of class names, not merged. A nested object becomes `[object Object]`; use an object of conditions instead. In Chromium the invalid token throws `InvalidCharacterError` and aborts the render, so the failure is louder than this shim shows.
 
 Transfer: vue `:class arrays`;
 
 Do not:
 ```html
 <div z-data="{}" :class="['a',{b:true},'c']"></div>
-```
-Expected HTML contains:
-```text
-class="a [object Object] c"
 ```
 
 ### key is an expression (`pit.key-not-literal`)

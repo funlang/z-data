@@ -5,7 +5,7 @@ interfaces with z-data. It is not a second manual. It is the machine-facing
 projection of the manual, the source, the atomic CSS runtime, the executable
 examples, and the mistakes models actually make.
 
-Status: **seed (v0.2.0)**. 87 concepts, 90 runnable examples, zero stale
+Status: **seed (v0.2.0)**. 87 concepts, 92 runnable examples, zero stale
 relations. Counts and generated artifacts live under `dist/`.
 
 The design is copied from the Fun language ontology in the neighbouring
@@ -70,6 +70,8 @@ node ontology/tools/build.mjs --check      # execute every example
 node ontology/tools/explain.mjs json       # one symbol or topic
 node ontology/tools/mcp-server.mjs         # MCP server over stdio
 node ontology/smoke/run.mjs --all          # reference tasks: 7/7
+node ontology/tools/check-version.mjs      # package.json must match the tag
+node ontology/tools/browser-check.mjs      # repeat the examples in Chromium
 ```
 
 Typical output:
@@ -78,7 +80,7 @@ Typical output:
 ontology: 87 concepts, v0.2.0
 ontology: relations OK
 ontology: wrote .../ontology/dist
-examples: 90 run, 0 failed
+examples: 92 run, 0 failed
 smoke: 7/7 tasks passed
 ```
 
@@ -109,10 +111,15 @@ build, because z-data reports failed expressions there.
 
 `dom.mjs` also models HTML IDL reflection per element interface: `title`,
 `lang`, `dir` and `hidden` reflect on every element, `href` on `<a>`, `src`
-and `alt` on `<img>`, `disabled` on form controls. `value`, `checked` and
+and `alt` on `<img>`, `disabled` on form controls. Reflection uses the IDL
+name, so lowercase `tabindex`/`contenteditable`/`accesskey`/`readonly` are
+expandos; write `:tab-index.camel` or `.attr`. `value`, `checked` and
 `selected` intentionally do not reflect, which is what `binding.attr` and
-`pit.attr-vs-property` demonstrate. The map was cross-checked against
-headless Chromium.
+`pit.attr-vs-property` demonstrate.
+
+`tools/browser-check.mjs` runs every runnable example in real Chromium with
+the same assertions. It is the machine reference for the reflection table,
+class token validation and style serialization, and CI runs it on every push.
 
 Search is CJK-aware: a Chinese query such as `双向绑定` is also indexed as its
 overlapping bigrams, so it matches `双向` and `绑定`. The level-0 spine is used

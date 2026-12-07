@@ -276,8 +276,13 @@ function runExample(concept, ex, n) {
       return { ok: true, label };
     }
 
-    page.mount(ex.code);
-    if (ex.setup) {
+    let threw = null;
+    try {
+      page.mount(ex.code);
+    } catch (e) {
+      threw = e;
+    }
+    if (ex.setup && !threw) {
       try {
         page.run(ex.setup);
       } catch (e) {
@@ -285,6 +290,10 @@ function runExample(concept, ex, n) {
         return fail("setup threw: " + e.message);
       }
       page.timers.flush();
+    }
+    if (threw) {
+      if (ex.expectError) return { ok: true, label };
+      return fail("unexpected throw: " + threw.message);
     }
     const warnings = page.warnings();
     if (ex.expectError) {

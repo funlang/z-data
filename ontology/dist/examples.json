@@ -131,6 +131,16 @@
   },
   {
     "ok": true,
+    "label": "binding.reflected-props #5",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.reflected-props #6",
+    "runner": "html"
+  },
+  {
+    "ok": true,
     "label": "binding.attr #1",
     "runner": "html"
   },

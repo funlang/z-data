@@ -14,7 +14,7 @@ Habits imported from other frameworks that break z-data. Each item is executable
 
 ## Property is not always attribute (pit.attr-vs-property)
 
-`:name=expr` writes the DOM property. Reflect only where the element interface defines it: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. State names (`value`, `checked`, `selected`) never reflect, and `:disabled` on a generic `<b>` is just an expando. Add `.attr` when the attribute itself must exist.
+`:name=expr` writes the DOM property named exactly as written. Reflect only where the element interface defines that IDL name: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. Lowercase `tabindex`/`contenteditable`/`accesskey`/`readonly` are expandos: write `:tab-index.camel` or `.attr`. State names (`value`, `checked`, `selected`) never reflect. Add `.attr` when the attribute itself must exist.
 
 - Do not: `:title=t (attr) vs :value=v (no attr)`
 
@@ -24,17 +24,12 @@ Habits imported from other frameworks that break z-data. Each item is executable
 
 ## Class arrays do not merge objects (pit.class-array-object)
 
-An array passed to `:class` is treated as a list of class names. A nested object becomes `[object Object]`; use an object of conditions instead.
+An array passed to `:class` is treated as a list of class names, not merged. A nested object becomes `[object Object]`; use an object of conditions instead. In Chromium the invalid token throws `InvalidCharacterError` and aborts the render, so the failure is louder than this shim shows.
 
 - Do not: `:class="['a',{b:true}]"`
 
 ```html
 <div z-data="{}" :class="['a',{b:true},'c']"></div>
-```
-Expected HTML contains:
-
-```text
-class="a [object Object] c"
 ```
 
 ## key is an expression (pit.key-not-literal)

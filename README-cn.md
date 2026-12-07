@@ -722,10 +722,11 @@ document.addEventListener("DOMContentLoaded", () => setTimeout(() => ZData.get =
 `src/z-data.js` 与 `css/z-css.js` 执行校验。
 
 ```text
-node ontology/tools/build.mjs --check      # 校验并执行 90 个示例
+node ontology/tools/build.mjs --check      # 校验并执行 92 个示例
 node ontology/tools/explain.mjs "for loop" # 按符号或主题查询
 node ontology/tools/mcp-server.mjs         # 基于 stdio 的 MCP 服务
 node ontology/smoke/run.mjs --all          # 任务冒烟测试
+node ontology/tools/browser-check.mjs      # 在真实 Chromium 中复跑全部示例
 ```
 
 生成产物在 `ontology/dist/`：`cards/level0.md`（可放入 system prompt 的精简卡片）、
