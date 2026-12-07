@@ -1,6 +1,6 @@
 # z-data, full AI context
 
-Ontology v0.2.0 for z-data 4.0.1. Every example below is executed by `node ontology/tools/build.mjs --check`.
+Ontology v0.2.0 for z-data 4.0.2. Every example below is executed by `node ontology/tools/build.mjs --check`.
 
 ## Syntax
 

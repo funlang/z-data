@@ -1,5 +1,7 @@
 
 2026-12-07
+  + release 4.0.2
+    * ontology v0.2.0, package version aligned with the release tag
   + ontology/ AI ontology layer
     * v0.2.0: 87 concepts, 92 executable examples
     * cards / llms.txt / JSON-LD / MCP server

@@ -2,7 +2,7 @@
 
 > z-data is a ~9 KB, zero-dependency, VDOM-less front-end framework. It drives the H5 DOM with template directives and an embedded atomic CSS engine. This file is the AI entry point.
 
-Ontology v0.2.0 for z-data 4.0.1.
+Ontology v0.2.0 for z-data 4.0.2.
 
 ## Start here
 

@@ -34,5 +34,5 @@
     "ontology-reflection": "node ontology/tools/check-reflection.mjs",
     "ontology-version": "node ontology/tools/check-version.mjs"
   },
-  "version": "4.0.1"
+  "version": "4.0.2"
 }

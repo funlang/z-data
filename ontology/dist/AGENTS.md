@@ -19,7 +19,7 @@ When writing z-data (plain HTML plus the z-data JS file):
 ```text
 # z-data context
 
-> z-data AI Ontology v0.2.0 for z-data 4.0.1
+> z-data AI Ontology v0.2.0 for z-data 4.0.2
 
 z-data is a ~9 KB, zero-dependency, VDOM-less front-end framework. Add `z-data="{...}"` to an element to create a scope. Bind with `:attr`, `::attr`, `.class`, `..style`, `#style`, `!style` and `@event`. Use `<template for>` and `<template if>`, with `@` events and atomic CSS attributes such as `p1`, `hover=p2`.
 

@@ -1,6 +1,6 @@
 # z-data card
 
-z-data 4.0.1, ontology v0.2.0.
+z-data 4.0.2, ontology v0.2.0.
 
 ## Syntax
 
