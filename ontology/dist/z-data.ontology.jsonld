@@ -735,29 +735,34 @@
       ]
     },
     {
-      "@id": "zdata:binding.attr",
+      "@id": "zdata:binding.reflected-props",
       "@type": "zdata:binding",
-      "name": ".attr modifier",
-      "description": "By default `:name` sets a DOM property. Add `.attr` (or write `:!name`) to set a visible attribute. `.attr=false` removes the attribute.",
+      "name": "Reflected properties",
+      "description": "Some DOM properties are reflected: assigning the property also writes the attribute. Reflection is per element interface: `title`, `id`, `lang`, `dir` and `hidden` on every element; `href` on `<a>`; `src` and `alt` on `<img>`; `disabled`, `required` and `readonly` on form controls. `:title=t` already produces `title=\"...\"`; no `.attr` is needed.",
       "level": 1,
-      "card": "<i :title.attr=t></i>",
+      "card": "<a :href=u :title=t>go</a>",
+      "syntax": ":name=expr    // reflected: property and attribute both change",
       "tags": [
         "binding",
         "attribute"
       ],
       "intent": [
-        "attribute",
-        "property vs attribute",
-        "属性",
-        "特性"
+        "attribute updated",
+        "reflected attribute",
+        "title attribute",
+        "href attribute",
+        "反射属性"
       ],
       "transfer": {
-        "vue": "v-bind:attr",
-        "alpine": ":attr"
+        "vue": "v-bind:title",
+        "alpine": ":title"
       },
       "relations": {
         "partOf": [
           "zdata:syntax.binding-oneway"
+        ],
+        "seeAlso": [
+          "zdata:binding.attr"
         ],
         "conflictsWith": [
           "zdata:pit.attr-vs-property"
@@ -765,11 +770,69 @@
       },
       "examples": [
         {
-          "code": "<div z-data=\"{t:'hi'}\"><b :title=t></b><i :title.attr=t></i></div>",
-          "runner": "html",
-          "expectHtml": [
-            "title=\"hi\""
-          ]
+          "code": "<div z-data=\"{t:'hi'}\"><b :title=t></b></div>",
+          "runner": "html"
+        },
+        {
+          "code": "<div z-data=\"{u:'/x'}\"><a :href=u>go</a></div>",
+          "runner": "html"
+        },
+        {
+          "code": "<div z-data=\"{off:true}\"><b :hidden=off>x</b></div>",
+          "runner": "html"
+        },
+        {
+          "code": "<div z-data=\"{off:true}\"><button :disabled=off>go</button></div>",
+          "runner": "html"
+        }
+      ]
+    },
+    {
+      "@id": "zdata:binding.attr",
+      "@type": "zdata:binding",
+      "name": ".attr for state properties",
+      "description": "State properties are not reflected: `value`, `checked` and `selected` change the live control but not the attribute. Add `.attr` (or write `:!name`) when the attribute itself matters for CSS, serialization or the initial state. `.attr=false` removes the attribute. Matrix: reflected -> property sets attribute; state -> property only, `.attr` needed.",
+      "level": 1,
+      "card": "<input :value.attr=v>",
+      "syntax": ":name.attr=expr   /  :!name=expr",
+      "tags": [
+        "binding",
+        "attribute"
+      ],
+      "intent": [
+        "attribute not updated",
+        "value attribute",
+        "checked attribute",
+        "property vs attribute",
+        "属性",
+        "特性"
+      ],
+      "transfer": {
+        "vue": "v-bind:value vs .prop"
+      },
+      "relations": {
+        "partOf": [
+          "zdata:syntax.binding-oneway"
+        ],
+        "seeAlso": [
+          "zdata:binding.reflected-props"
+        ],
+        "conflictsWith": [
+          "zdata:pit.attr-vs-property"
+        ]
+      },
+      "examples": [
+        {
+          "code": "<div z-data=\"{v:'x'}\"><input :value=v><input :value.attr=v></div>",
+          "runner": "html"
+        },
+        {
+          "code": "<div z-data=\"{on:true}\"><input type=checkbox :checked=on><input type=checkbox :checked.attr=on></div>",
+          "runner": "html"
+        },
+        {
+          "code": "<div z-data=\"{on:false}\"><b :title.attr=on></b></div>",
+          "runner": "html"
         }
       ]
     },
@@ -2771,10 +2834,10 @@
     {
       "@id": "zdata:pit.attr-vs-property",
       "@type": "zdata:pitfall",
-      "name": "Property is not attribute",
-      "description": "`:title=t` sets the DOM property. If CSS or a test inspects the attribute, write `:title.attr=t` or `:!title=t`.",
+      "name": "Property is not always attribute",
+      "description": "`:name=expr` writes the DOM property. Reflect only where the element interface defines it: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. State names (`value`, `checked`, `selected`) never reflect, and `:disabled` on a generic `<b>` is just an expando. Add `.attr` when the attribute itself must exist.",
       "level": 1,
-      "card": ":title=t",
+      "card": ":title=t (attr) vs :value=v (no attr)",
       "tags": [
         "pitfall",
         "binding"
@@ -2782,6 +2845,7 @@
       "intent": [
         "attribute missing",
         "visible attribute",
+        "value attribute",
         "属性不生效"
       ],
       "transfer": {
@@ -2789,7 +2853,8 @@
       },
       "relations": {
         "conflictsWith": [
-          "zdata:binding.attr"
+          "zdata:binding.attr",
+          "zdata:binding.reflected-props"
         ],
         "fixedBy": [
           "zdata:binding.attr"
@@ -2797,7 +2862,7 @@
       },
       "examples": [
         {
-          "code": "<div z-data=\"{t:'hi'}\"><b :title=t></b></div>",
+          "code": "<div z-data=\"{t:'hi',v:'x'}\"><b :title=t></b><input :value=v></div>",
           "runner": "html",
           "kind": "bad"
         }
@@ -3025,9 +3090,9 @@
       "@id": "zdata:pit.dynamic-props-attr",
       "@type": "zdata:pitfall",
       "name": ":* sets properties",
-      "description": "`:*={...}` sets properties. Use `:*.attr={...}` when the values must appear as HTML attributes.",
+      "description": "`:*={...}` sets properties. Reflected names such as `title` also land as attributes, but state names such as `value` do not. Use `:*.attr={...}` when every value must appear as an HTML attribute.",
       "level": 1,
-      "card": ":*={title:'a'}",
+      "card": ":*={value:'a'}",
       "tags": [
         "pitfall",
         "binding"
@@ -3050,7 +3115,7 @@
       },
       "examples": [
         {
-          "code": "<div z-data=\"{}\" :*=\"{title:'a'}\"></div>",
+          "code": "<div z-data=\"{}\"><input :*=\"{value:'a'}\"></div>",
           "runner": "html",
           "kind": "bad"
         }

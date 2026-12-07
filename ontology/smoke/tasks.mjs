@@ -1,7 +1,7 @@
 // Copyright (c) 2021-2026 Zhang Weidong <zwd@funlang.org>
 // SPDX-License-Identifier: MIT
 //
-// A small task-level benchmark for z-data. Each task is a prompt, a reference
+// A small task-level smoke suite for z-data. Each task is a prompt, a reference
 // solution, and one or more checks. The checks run against the real sources.
 // A model can be asked to produce `html`; the reference here is the baseline.
 

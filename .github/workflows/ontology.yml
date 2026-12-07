@@ -1,0 +1,33 @@
+name: ontology
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ontology/**"
+      - "src/z-data.js"
+      - "css/z-css.js"
+      - "package.json"
+      - ".github/workflows/ontology.yml"
+  pull_request:
+    paths:
+      - "ontology/**"
+      - "src/z-data.js"
+      - "css/z-css.js"
+      - "package.json"
+      - ".github/workflows/ontology.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build and execute every example
+        run: node ontology/tools/build.mjs --check
+      - name: Task smoke suite
+        run: node ontology/smoke/run.mjs --all
+      - name: Fail on stale generated artifacts
+        run: git diff --exit-code -- ontology/dist

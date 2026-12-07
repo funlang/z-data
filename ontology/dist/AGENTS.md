@@ -19,15 +19,37 @@ When writing z-data (plain HTML plus the z-data JS file):
 ```text
 # z-data context
 
-> z-data AI Ontology v0.1.0 for z-data 2.2.0
+> z-data AI Ontology v0.2.0 for z-data 2.2.0
 
-z-data is a ~8 KB, zero-dependency, VDOM-less front-end framework. Add `z-data="{...}"` to an element to create a scope. Bind with `:attr`, `::attr`, `.class`, `..style`, `#style`, `!style` and `@event`. Use `<template for>` and `<template if>`, with `@` events and atomic CSS attributes such as `p1`, `hover=p2`.
+z-data is a ~9 KB, zero-dependency, VDOM-less front-end framework. Add `z-data="{...}"` to an element to create a scope. Bind with `:attr`, `::attr`, `.class`, `..style`, `#style`, `!style` and `@event`. Use `<template for>` and `<template if>`, with `@` events and atomic CSS attributes such as `p1`, `hover=p2`.
 
 ## Task
 
 general z-data development
 
 ## Concepts
+
+### A nil key skips the row (`pit.key-nil`)
+
+If the key expression is `undefined`, z-data skips that item. Ensure every row has a key, or fall back to the index with `key=i`.
+
+```html
+key=v.id
+```
+
+Transfer: react `key={undefined}`;
+
+
+### Bindings need a scope (`pit.data-root-required`)
+
+A binding outside any `z-data` root is ignored. Add a scope root or call `ZData.start()` after inserting new markup.
+
+```html
+<b :text="'x'"></b>
+```
+
+Transfer: vue `missing app mount`;
+
 
 ### Quick start (`task.quickstart`)
 
@@ -90,27 +112,6 @@ p1 / hover=p2 / s:p0 / bd="style:solid; color:red"
 
 Transfer: tailwind `p-1 hover:p-2 md:p-0`; inline style `style="padding:..."`;
 
-
-### Scope boundary (`syntax.z-none`)
-
-`z-none` stops z-data from processing an element and everything inside it. Use it to embed another framework, raw markup, or a template definition.
-
-```html
-<div z-none>...</div>
-```
-
-Transfer: vue `v-pre`; alpine `x-ignore`;
-
-
-- `key=v.id` (pit.key-nil)
-
-- `<b :text="'x'"></b>` (pit.data-root-required)
-
-- `<b :text=expr></b>` (syntax.binding-oneway)
-
-- `<template for='v in items'>...</template>` (syntax.template-for)
-
-- `ZData.start()` (api.start)
 
 ## Pitfalls
 

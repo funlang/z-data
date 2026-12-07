@@ -14,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import o from "../data/z-data.ontology.mjs";
-import { index, render, search, words } from "./ontology.mjs";
+import { haystack, index, render, search, words } from "./ontology.mjs";
 
 const TOOL_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(TOOL_DIR, "..", "dist");
@@ -43,7 +43,7 @@ if (exact) shown.push(exact);
 for (const c of hits) {
   if (shown.length >= 6) break;
   if (shown.some((s) => s.id === c.id)) continue;
-  const hay = (c.id + " " + c.name + " " + c.summary + " " + (c.card || "")).toLowerCase();
+  const hay = haystack(c);
   if (words(q).some((w) => hay.includes(w))) shown.push(c);
 }
 

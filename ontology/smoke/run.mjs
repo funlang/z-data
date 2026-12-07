@@ -1,10 +1,12 @@
 // Copyright (c) 2021-2026 Zhang Weidong <zwd@funlang.org>
 // SPDX-License-Identifier: MIT
 //
-// Run the z-data task benchmark against the reference solutions.
+// Run the z-data task smoke test against the reference solutions. This is a
+// correctness smoke suite, not a model benchmark; a model control group is a
+// separate exercise.
 //
-//   node ontology/bench/run.mjs --all
-//   node ontology/bench/run.mjs --json
+//   node ontology/smoke/run.mjs --all
+//   node ontology/smoke/run.mjs --json
 
 import { createPage } from "../tools/page.mjs";
 import tasks from "./tasks.mjs";
@@ -47,6 +49,6 @@ if (json) {
   for (const r of results) {
     console.log(`${r.ok ? "PASS" : "FAIL"} ${r.name}${r.ok ? "" : "  " + r.detail}`);
   }
-  console.log(`bench: ${passed}/${results.length} tasks passed`);
+  console.log(`smoke: ${passed}/${results.length} tasks passed`);
 }
 if (passed !== results.length) process.exit(1);

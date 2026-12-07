@@ -111,7 +111,37 @@
   },
   {
     "ok": true,
+    "label": "binding.reflected-props #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.reflected-props #2",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.reflected-props #3",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.reflected-props #4",
+    "runner": "html"
+  },
+  {
+    "ok": true,
     "label": "binding.attr #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.attr #2",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.attr #3",
     "runner": "html"
   },
   {

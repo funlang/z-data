@@ -12,14 +12,14 @@ Habits imported from other frameworks that break z-data. Each item is executable
 <div z-data="{}"><b :text=Ada></b></div>
 ```
 
-## Property is not attribute (pit.attr-vs-property)
+## Property is not always attribute (pit.attr-vs-property)
 
-`:title=t` sets the DOM property. If CSS or a test inspects the attribute, write `:title.attr=t` or `:!title=t`.
+`:name=expr` writes the DOM property. Reflect only where the element interface defines it: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. State names (`value`, `checked`, `selected`) never reflect, and `:disabled` on a generic `<b>` is just an expando. Add `.attr` when the attribute itself must exist.
 
-- Do not: `:title=t`
+- Do not: `:title=t (attr) vs :value=v (no attr)`
 
 ```html
-<div z-data="{t:'hi'}"><b :title=t></b></div>
+<div z-data="{t:'hi',v:'x'}"><b :title=t></b><input :value=v></div>
 ```
 
 ## Class arrays do not merge objects (pit.class-array-object)
@@ -108,12 +108,12 @@ Output:
 
 ## :* sets properties (pit.dynamic-props-attr)
 
-`:*={...}` sets properties. Use `:*.attr={...}` when the values must appear as HTML attributes.
+`:*={...}` sets properties. Reflected names such as `title` also land as attributes, but state names such as `value` do not. Use `:*.attr={...}` when every value must appear as an HTML attribute.
 
-- Do not: `:*={title:'a'}`
+- Do not: `:*={value:'a'}`
 
 ```html
-<div z-data="{}" :*="{title:'a'}"></div>
+<div z-data="{}"><input :*="{value:'a'}"></div>
 ```
 
 ## Bindings need a scope (pit.data-root-required)

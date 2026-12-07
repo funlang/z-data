@@ -28,7 +28,7 @@
     "ontology-check": "node ontology/tools/build.mjs --check",
     "ontology-explain": "node ontology/tools/explain.mjs",
     "ontology-mcp": "node ontology/tools/mcp-server.mjs",
-    "ontology-bench": "node ontology/bench/run.mjs --all"
+    "ontology-smoke": "node ontology/smoke/run.mjs --all"
   },
   "version": "2.2.0"
 }

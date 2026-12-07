@@ -1,6 +1,6 @@
 # z-data card
 
-z-data 2.2.0, ontology v0.1.0.
+z-data 2.2.0, ontology v0.2.0.
 
 ## Syntax
 
@@ -119,10 +119,15 @@ ZData.loadHTML('<div z-data="args=>({v:args.x})" :text=v></div>', document.body,
 ```html
 <div z-data="{c:'red'}"><b :style={color:c}></b><i :style="'font-size:12px'"></i></div>
 ```
-- `<i :title.attr=t></i>` (binding.attr): By default `:name` sets a DOM property. Add `.attr` (or write `:!name`) to set a visible attribute. `.attr=false` removes the attribute.
+- `<a :href=u :title=t>go</a>` (binding.reflected-props): Some DOM properties are reflected: assigning the property also writes the attribute. Reflection is per element interface: `title`, `id`, `lang`, `dir` and `hidden` on every element; `href` on `<a>`; `src` and `alt` on `<img>`; `disabled`, `required` and `readonly` on form controls. `:title=t` already produces `title="..."`; no `.attr` is needed.
 
 ```html
-<div z-data="{t:'hi'}"><b :title=t></b><i :title.attr=t></i></div>
+<div z-data="{t:'hi'}"><b :title=t></b></div>
+```
+- `<input :value.attr=v>` (binding.attr): State properties are not reflected: `value`, `checked` and `selected` change the live control but not the attribute. Add `.attr` (or write `:!name`) when the attribute itself matters for CSS, serialization or the initial state. `.attr=false` removes the attribute. Matrix: reflected -> property sets attribute; state -> property only, `.attr` needed.
+
+```html
+<div z-data="{v:'x'}"><input :value=v><input :value.attr=v></div>
 ```
 - `:*={min:'1',max:'10'}` (binding.dynamic-props): `:*={...}` sets several properties from an object. `:*.attr={...}` sets several attributes. The object keys become property or attribute names.
 
@@ -328,10 +333,10 @@ ZDataStyle.add({'.foo': {color: 'red'}});
 ```html
 <div z-data="{}"><b :text=Ada></b></div>
 ```
-- `:title=t` (pit.attr-vs-property): `:title=t` sets the DOM property. If CSS or a test inspects the attribute, write `:title.attr=t` or `:!title=t`.
+- `:title=t (attr) vs :value=v (no attr)` (pit.attr-vs-property): `:name=expr` writes the DOM property. Reflect only where the element interface defines it: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. State names (`value`, `checked`, `selected`) never reflect, and `:disabled` on a generic `<b>` is just an expando. Add `.attr` when the attribute itself must exist.
 
 ```html
-<div z-data="{t:'hi'}"><b :title=t></b></div>
+<div z-data="{t:'hi',v:'x'}"><b :title=t></b><input :value=v></div>
 ```
 - `:class="['a',{b:true}]"` (pit.class-array-object): An array passed to `:class` is treated as a list of class names. A nested object becomes `[object Object]`; use an object of conditions instead.
 
@@ -363,10 +368,10 @@ ZDataStyle.add({'.foo': {color: 'red'}});
 ```html
 <div z-data="{xs:[1,2]}" for='x in xs'><b :text=x></b></div>
 ```
-- `:*={title:'a'}` (pit.dynamic-props-attr): `:*={...}` sets properties. Use `:*.attr={...}` when the values must appear as HTML attributes.
+- `:*={value:'a'}` (pit.dynamic-props-attr): `:*={...}` sets properties. Reflected names such as `title` also land as attributes, but state names such as `value` do not. Use `:*.attr={...}` when every value must appear as an HTML attribute.
 
 ```html
-<div z-data="{}" :*="{title:'a'}"></div>
+<div z-data="{}"><input :*="{value:'a'}"></div>
 ```
 - `<b :text="'x'"></b>` (pit.data-root-required): A binding outside any `z-data` root is ignored. Add a scope root or call `ZData.start()` after inserting new markup.
 

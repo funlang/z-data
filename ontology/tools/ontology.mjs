@@ -6,6 +6,7 @@
 // they select and render the same way.
 
 import fs from "node:fs";
+import { SIZE_LABEL } from "../meta.mjs";
 
 export const TYPES = new Set([
   "construct",
@@ -79,12 +80,25 @@ export function join(xs, sep = " ") {
   return Array.isArray(xs) ? xs.join(sep) : "";
 }
 
+const CJK_RUN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g;
+
+// Tokenize a query. English is split on punctuation. CJK has no spaces, so a
+// run also contributes its overlapping bigrams: 双向绑定 -> 双向, 向绑, 绑定.
+// The full run is kept as well, because an exact phrase is the strongest hit.
 export function words(q) {
-  return String(q || "")
+  const tokens = String(q || "")
     .toLowerCase()
     .replace(/[,;:/\\|()[\]{}"'`]+/g, " ")
     .split(/\s+/)
     .filter(Boolean);
+  const out = [];
+  for (const token of tokens) {
+    out.push(token);
+    for (const run of token.match(CJK_RUN) || []) {
+      for (let i = 0; i + 1 < run.length; i++) out.push(run.slice(i, i + 2));
+    }
+  }
+  return [...new Set(out)];
 }
 
 export function haystack(c) {
@@ -98,10 +112,13 @@ export function haystack(c) {
 }
 
 export function score(c, q, ws) {
+  if (!q) {
+    let spine = c.level === 0 ? 2 : 0;
+    if (c.type === "pitfall") spine += 1;
+    return spine;
+  }
   let result = 0;
-  if (c.level === 0) result += 2;
   if (c.type === "pitfall") result += 1;
-  if (!q) return result;
   const id = c.id.toLowerCase();
   const hay = haystack(c);
   if (id.includes(q.toLowerCase())) result += 12;
@@ -178,7 +195,7 @@ export function header(o) {
   return (
     "# z-data context\n\n" +
     `> ${o.meta.name} v${o.meta.version} for z-data ${o.meta.zdataVersion}\n\n` +
-    "z-data is a ~8 KB, zero-dependency, VDOM-less front-end framework. " +
+    `z-data is a ${SIZE_LABEL}, zero-dependency, VDOM-less front-end framework. ` +
     "Add `z-data=\"{...}\"` to an element to create a scope. Bind with `:attr`, `::attr`, " +
     "`.class`, `..style`, `#style`, `!style` and `@event`. Use `<template for>` and " +
     "`<template if>`, with `@` events and atomic CSS attributes such as `p1`, `hover=p2`.\n\n"

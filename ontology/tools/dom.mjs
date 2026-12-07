@@ -23,6 +23,75 @@ const ENTITIES = {
   nbsp: "\u00a0",
 };
 
+// IDL attributes that the browser reflects to a content attribute. Reflection
+// belongs to the element interface, not to every tag: `title` and `hidden` are
+// on HTMLElement, `href` on HTMLAnchorElement, `disabled` on form controls.
+// `<b :disabled=x>` therefore creates an expando, while `<button :disabled=x>`
+// writes the attribute. State properties such as `value`, `checked` and
+// `selected` are deliberately absent: they never reflect, which is why `.attr`
+// exists. See ontology/data/z-data.ontology.mjs: binding.reflected-props.
+const REFLECTED_STRINGS = [
+  "title", "lang", "dir", "accesskey", "contenteditable", "spellcheck",
+  "tabindex", "draggable",
+];
+
+const REFLECTED_BOOLEANS = ["hidden"];
+
+const FORM_CONTROLS = new Set([
+  "input", "button", "select", "textarea", "fieldset", "optgroup", "option",
+]);
+
+const TAG_STRINGS = {
+  a: ["href", "target", "rel", "hreflang", "download", "type"],
+  area: ["href", "target", "rel", "alt", "download"],
+  link: ["href", "rel", "type", "media", "sizes", "as"],
+  img: ["src", "alt", "srcset", "sizes", "width", "height", "loading"],
+  source: ["src", "srcset", "sizes", "type", "media"],
+  script: ["src", "type", "crossorigin"],
+  iframe: ["src", "name", "width", "height"],
+  form: ["action", "method", "target", "name", "autocomplete", "enctype"],
+  input: ["name", "placeholder", "min", "max", "step", "pattern", "accept"],
+  button: ["name"],
+  select: ["name"],
+  option: ["value", "label"],
+  textarea: ["name", "placeholder", "wrap"],
+  audio: ["src", "preload"],
+  video: ["src", "poster", "preload", "width", "height"],
+  blockquote: ["cite"],
+  q: ["cite"],
+  del: ["cite", "datetime"],
+  ins: ["cite", "datetime"],
+  time: ["datetime"],
+};
+
+const TAG_BOOLEANS = {
+  details: ["open"],
+  dialog: ["open"],
+  script: ["async", "defer"],
+  audio: ["controls", "loop", "muted", "autoplay"],
+  video: ["controls", "loop", "muted", "autoplay"],
+};
+
+function reflect(el, name, boolean) {
+  Object.defineProperty(el, name, {
+    configurable: true,
+    enumerable: true,
+    get() {
+      return boolean ? this.hasAttribute(name) : this.getAttribute(name) || "";
+    },
+    set(value) {
+      if (boolean) {
+        if (value) this.setAttribute(name, "");
+        else this.removeAttribute(name);
+      } else if (value == null) {
+        this.removeAttribute(name);
+      } else {
+        this.setAttribute(name, value);
+      }
+    },
+  });
+}
+
 const decode = (s) =>
   s.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (m, e) => {
     if (e[0] === "#") {
@@ -303,6 +372,15 @@ class Element extends Node {
     this.attrList = [];
     this.attrMap = new Map();
     for (const [name, value] of attrs) this.setAttribute(name, value);
+    for (const name of REFLECTED_STRINGS) reflect(this, name, false);
+    for (const name of REFLECTED_BOOLEANS) reflect(this, name, true);
+    for (const name of TAG_STRINGS[this.localName] || []) reflect(this, name, false);
+    for (const name of TAG_BOOLEANS[this.localName] || []) reflect(this, name, true);
+    if (FORM_CONTROLS.has(this.localName)) {
+      for (const name of ["disabled", "required", "readonly", "multiple", "autofocus"]) {
+        reflect(this, name, true);
+      }
+    }
     this._events = new Map();
     this.classList = new ClassList(this);
     this.style = new Style(this);

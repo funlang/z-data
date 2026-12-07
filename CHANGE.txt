@@ -1,8 +1,11 @@
 
 2026-12-07
   + ontology/ AI ontology layer
-    * 86 concepts, 84 executable examples
+    * v0.2.0: 87 concepts, 90 executable examples
     * cards / llms.txt / JSON-LD / MCP server
+    * split reflected vs state attributes; DOM shim reflection table
+    * CJK bigram search; level-0 spine only for empty queries
+    * version/size from one source; CI build --check + smoke
 
 2026-05-30/31
   * observe()

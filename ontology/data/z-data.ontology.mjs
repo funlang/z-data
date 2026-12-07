@@ -7,13 +7,15 @@
 //
 //   node ontology/tools/build.mjs --check
 
+import { ZDATA_VERSION } from "../meta.mjs";
+
 const t = (s) => s.replace(/^\n/, "").replace(/\n[ \t]*$/, "");
 
 export default {
   meta: {
     name: "z-data AI Ontology",
-    version: "0.1.0",
-    zdataVersion: "2.2.0",
+    version: "0.2.0",
+    zdataVersion: ZDATA_VERSION,
     license: "MIT",
     updated: "2026-12-07",
     repository: "https://github.com/Funlang/z-data",
@@ -451,21 +453,77 @@ export default {
       ],
     },
     {
-      id: "binding.attr",
+      id: "binding.reflected-props",
       type: "binding",
-      name: ".attr modifier",
+      name: "Reflected properties",
       summary:
-        "By default `:name` sets a DOM property. Add `.attr` (or write `:!name`) to set a visible attribute. `.attr=false` removes the attribute.",
+        "Some DOM properties are reflected: assigning the property also writes the attribute. Reflection is per element interface: `title`, `id`, `lang`, `dir` and `hidden` on every element; `href` on `<a>`; `src` and `alt` on `<img>`; `disabled`, `required` and `readonly` on form controls. `:title=t` already produces `title=\"...\"`; no `.attr` is needed.",
       level: 1,
       tags: ["binding", "attribute"],
-      card: `<i :title.attr=t></i>`,
-      intent: ["attribute", "property vs attribute", "属性", "特性"],
-      from: { vue: "v-bind:attr", alpine: ":attr" },
-      relations: { partOf: ["syntax.binding-oneway"], conflictsWith: ["pit.attr-vs-property"] },
+      card: `<a :href=u :title=t>go</a>`,
+      syntax: `:name=expr    // reflected: property and attribute both change`,
+      intent: ["attribute updated", "reflected attribute", "title attribute", "href attribute", "反射属性"],
+      from: { vue: "v-bind:title", alpine: ":title" },
+      relations: {
+        partOf: ["syntax.binding-oneway"],
+        seeAlso: ["binding.attr"],
+        conflictsWith: ["pit.attr-vs-property"],
+      },
       examples: [
         {
-          code: `<div z-data="{t:'hi'}"><b :title=t></b><i :title.attr=t></i></div>`,
-          expectHtml: [`title="hi"`],
+          code: `<div z-data="{t:'hi'}"><b :title=t></b></div>`,
+          setup: `console.log(document.body.querySelector('b').getAttribute('title'));`,
+          expectLog: "hi",
+        },
+        {
+          code: `<div z-data="{u:'/x'}"><a :href=u>go</a></div>`,
+          setup: `console.log(document.body.querySelector('a').getAttribute('href'));`,
+          expectLog: "/x",
+        },
+        {
+          code: `<div z-data="{off:true}"><b :hidden=off>x</b></div>`,
+          setup: `console.log(document.body.querySelector('b').hasAttribute('hidden'));`,
+          expectLog: "true",
+        },
+        {
+          code: `<div z-data="{off:true}"><button :disabled=off>go</button></div>`,
+          setup: `console.log(document.body.querySelector('button').hasAttribute('disabled'));`,
+          expectLog: "true",
+        },
+      ],
+    },
+    {
+      id: "binding.attr",
+      type: "binding",
+      name: ".attr for state properties",
+      summary:
+        "State properties are not reflected: `value`, `checked` and `selected` change the live control but not the attribute. Add `.attr` (or write `:!name`) when the attribute itself matters for CSS, serialization or the initial state. `.attr=false` removes the attribute. Matrix: reflected -> property sets attribute; state -> property only, `.attr` needed.",
+      level: 1,
+      tags: ["binding", "attribute"],
+      card: `<input :value.attr=v>`,
+      syntax: `:name.attr=expr   /  :!name=expr`,
+      intent: ["attribute not updated", "value attribute", "checked attribute", "property vs attribute", "属性", "特性"],
+      from: { vue: "v-bind:value vs .prop" },
+      relations: {
+        partOf: ["syntax.binding-oneway"],
+        seeAlso: ["binding.reflected-props"],
+        conflictsWith: ["pit.attr-vs-property"],
+      },
+      examples: [
+        {
+          code: `<div z-data="{v:'x'}"><input :value=v><input :value.attr=v></div>`,
+          setup: `const i=document.body.querySelectorAll('input'); console.log(i[0].hasAttribute('value'), i[0].value, i[1].getAttribute('value'));`,
+          expectLog: "false x x",
+        },
+        {
+          code: `<div z-data="{on:true}"><input type=checkbox :checked=on><input type=checkbox :checked.attr=on></div>`,
+          setup: `const i=document.body.querySelectorAll('input'); console.log(i[0].hasAttribute('checked'), i[1].hasAttribute('checked'));`,
+          expectLog: "false true",
+        },
+        {
+          code: `<div z-data="{on:false}"><b :title.attr=on></b></div>`,
+          setup: `console.log(document.body.querySelector('b').hasAttribute('title'));`,
+          expectLog: "false",
         },
       ],
     },
@@ -1662,20 +1720,23 @@ dist/z-data.min.all.js
     {
       id: "pit.attr-vs-property",
       type: "pitfall",
-      name: "Property is not attribute",
+      name: "Property is not always attribute",
       summary:
-        "`:title=t` sets the DOM property. If CSS or a test inspects the attribute, write `:title.attr=t` or `:!title=t`.",
+        "`:name=expr` writes the DOM property. Reflect only where the element interface defines it: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. State names (`value`, `checked`, `selected`) never reflect, and `:disabled` on a generic `<b>` is just an expando. Add `.attr` when the attribute itself must exist.",
       level: 1,
       tags: ["pitfall", "binding"],
-      card: `:title=t`,
-      intent: ["attribute missing", "visible attribute", "属性不生效"],
+      card: `:title=t (attr) vs :value=v (no attr)`,
+      intent: ["attribute missing", "visible attribute", "value attribute", "属性不生效"],
       from: { vue: "v-bind vs .prop" },
-      relations: { conflictsWith: ["binding.attr"], fixedBy: ["binding.attr"] },
+      relations: {
+        conflictsWith: ["binding.attr", "binding.reflected-props"],
+        fixedBy: ["binding.attr"],
+      },
       examples: [
         {
-          code: `<div z-data="{t:'hi'}"><b :title=t></b></div>`,
-          setup: `console.log(document.body.querySelector('b').hasAttribute('title'));`,
-          expectLog: "false",
+          code: `<div z-data="{t:'hi',v:'x'}"><b :title=t></b><input :value=v></div>`,
+          setup: `const b=document.body.querySelector('b'), i=document.body.querySelector('input'); console.log(b.hasAttribute('title'), i.hasAttribute('value'));`,
+          expectLog: "true false",
           kind: "bad",
         },
       ],
@@ -1807,17 +1868,17 @@ dist/z-data.min.all.js
       type: "pitfall",
       name: ":* sets properties",
       summary:
-        "`:*={...}` sets properties. Use `:*.attr={...}` when the values must appear as HTML attributes.",
+        "`:*={...}` sets properties. Reflected names such as `title` also land as attributes, but state names such as `value` do not. Use `:*.attr={...}` when every value must appear as an HTML attribute.",
       level: 1,
       tags: ["pitfall", "binding"],
-      card: `:*={title:'a'}`,
+      card: `:*={value:'a'}`,
       intent: ["dynamic attr", "dynamic props", "动态属性"],
       from: { vue: "v-bind object" },
       relations: { conflictsWith: ["binding.dynamic-props"], fixedBy: ["binding.dynamic-props"] },
       examples: [
         {
-          code: `<div z-data="{}" :*="{title:'a'}"></div>`,
-          setup: `console.log(document.body.querySelector('div').hasAttribute('title'));`,
+          code: `<div z-data="{}"><input :*="{value:'a'}"></div>`,
+          setup: `console.log(document.body.querySelector('input').hasAttribute('value'));`,
           expectLog: "false",
           kind: "bad",
         },

@@ -730,10 +730,10 @@ short cards and runnable examples that are checked against the real
 `src/z-data.js` and `css/z-css.js`.
 
 ```text
-node ontology/tools/build.mjs --check      # validate + execute 84 examples
+node ontology/tools/build.mjs --check      # validate + execute 90 examples
 node ontology/tools/explain.mjs "for loop" # symbol or topic lookup
 node ontology/tools/mcp-server.mjs         # MCP server over stdio
-node ontology/bench/run.mjs --all          # task benchmark
+node ontology/smoke/run.mjs --all          # task smoke suite
 ```
 
 Generated projections live in `ontology/dist/`: `cards/level0.md` (a compact

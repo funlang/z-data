@@ -27,6 +27,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createPage } from "./page.mjs";
 import data from "../data/z-data.ontology.mjs";
+import { SIZE_LABEL, ZDATA_VERSION } from "../meta.mjs";
 import {
   ORDERED_TYPES,
   TYPE_TITLES,
@@ -131,19 +132,19 @@ function renderJsonLd(o) {
 function renderLlms(o) {
   let out = "# z-data\n\n";
   out +=
-    "> z-data is a ~8 KB, zero-dependency, VDOM-less front-end framework. " +
+    `> z-data is a ${SIZE_LABEL}, zero-dependency, VDOM-less front-end framework. ` +
     "It drives the H5 DOM with template directives and an embedded atomic CSS engine. " +
     "This file is the AI entry point.\n\n";
   out += `Ontology v${o.meta.version} for z-data ${o.meta.zdataVersion}.\n\n`;
   out += "## Start here\n\n";
   out += "- [README](https://github.com/Funlang/z-data/blob/main/README.md): human guide and API reference\n";
   out += "- [Ontology](https://github.com/Funlang/z-data/tree/main/ontology): source graph and executable examples\n";
-  out += "- [Full ontology text](https://funlang.org/z-data/ontology/llms-full.txt): every concept and example\n";
-  out += "- [Level 0 card](https://funlang.org/z-data/ontology/cards/level0.md): irreducible syntax\n\n";
+  out += "- [Full ontology text](https://raw.githubusercontent.com/Funlang/z-data/main/ontology/dist/llms-full.txt): every concept and example\n";
+  out += "- [Level 0 card](https://raw.githubusercontent.com/Funlang/z-data/main/ontology/dist/cards/level0.md): irreducible syntax\n\n";
   out += "## Core concepts\n\n";
   for (const c of o.concepts) {
     if (c.level !== 0) continue;
-    out += `- [${c.id}](https://funlang.org/z-data/ontology/#${c.id}): ${c.name}. ${c.summary}\n`;
+    out += `- [${c.id}](https://github.com/Funlang/z-data/blob/main/ontology/dist/cards/level2.md): ${c.name}. ${c.summary}\n`;
   }
   out += "\nThe full index is in llms-full.txt.\n";
   return out;
@@ -340,6 +341,11 @@ function runExamples(o) {
 
 const o = data;
 console.log(`ontology: ${o.concepts.length} concepts, v${o.meta.version}`);
+if (o.meta.zdataVersion !== ZDATA_VERSION) {
+  throw new Error(
+    `meta.zdataVersion ${o.meta.zdataVersion} != package.json version ${ZDATA_VERSION}`
+  );
+}
 const { errors, notes } = validate(o);
 for (const n of notes) warn(n);
 if (errors.length) {

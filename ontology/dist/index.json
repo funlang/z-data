@@ -338,18 +338,39 @@
     ]
   },
   {
-    "id": "binding.attr",
+    "id": "binding.reflected-props",
     "type": "binding",
-    "name": ".attr modifier",
+    "name": "Reflected properties",
     "level": 1,
-    "card": "<i :title.attr=t></i>",
-    "summary": "By default `:name` sets a DOM property. Add `.attr` (or write `:!name`) to set a visible attribute. `.attr=false` removes the attribute.",
+    "card": "<a :href=u :title=t>go</a>",
+    "summary": "Some DOM properties are reflected: assigning the property also writes the attribute. Reflection is per element interface: `title`, `id`, `lang`, `dir` and `hidden` on every element; `href` on `<a>`; `src` and `alt` on `<img>`; `disabled`, `required` and `readonly` on form controls. `:title=t` already produces `title=\"...\"`; no `.attr` is needed.",
     "tags": [
       "binding",
       "attribute"
     ],
     "intent": [
-      "attribute",
+      "attribute updated",
+      "reflected attribute",
+      "title attribute",
+      "href attribute",
+      "反射属性"
+    ]
+  },
+  {
+    "id": "binding.attr",
+    "type": "binding",
+    "name": ".attr for state properties",
+    "level": 1,
+    "card": "<input :value.attr=v>",
+    "summary": "State properties are not reflected: `value`, `checked` and `selected` change the live control but not the attribute. Add `.attr` (or write `:!name`) when the attribute itself matters for CSS, serialization or the initial state. `.attr=false` removes the attribute. Matrix: reflected -> property sets attribute; state -> property only, `.attr` needed.",
+    "tags": [
+      "binding",
+      "attribute"
+    ],
+    "intent": [
+      "attribute not updated",
+      "value attribute",
+      "checked attribute",
       "property vs attribute",
       "属性",
       "特性"
@@ -1327,10 +1348,10 @@
   {
     "id": "pit.attr-vs-property",
     "type": "pitfall",
-    "name": "Property is not attribute",
+    "name": "Property is not always attribute",
     "level": 1,
-    "card": ":title=t",
-    "summary": "`:title=t` sets the DOM property. If CSS or a test inspects the attribute, write `:title.attr=t` or `:!title=t`.",
+    "card": ":title=t (attr) vs :value=v (no attr)",
+    "summary": "`:name=expr` writes the DOM property. Reflect only where the element interface defines it: `title`/`id`/`lang`/`dir`/`hidden` everywhere, `href` on `<a>`, `src`/`alt` on `<img>`, `disabled`/`required` on form controls. State names (`value`, `checked`, `selected`) never reflect, and `:disabled` on a generic `<b>` is just an expando. Add `.attr` when the attribute itself must exist.",
     "tags": [
       "pitfall",
       "binding"
@@ -1338,6 +1359,7 @@
     "intent": [
       "attribute missing",
       "visible attribute",
+      "value attribute",
       "属性不生效"
     ]
   },
@@ -1448,8 +1470,8 @@
     "type": "pitfall",
     "name": ":* sets properties",
     "level": 1,
-    "card": ":*={title:'a'}",
-    "summary": "`:*={...}` sets properties. Use `:*.attr={...}` when the values must appear as HTML attributes.",
+    "card": ":*={value:'a'}",
+    "summary": "`:*={...}` sets properties. Reflected names such as `title` also land as attributes, but state names such as `value` do not. Use `:*.attr={...}` when every value must appear as an HTML attribute.",
     "tags": [
       "pitfall",
       "binding"
