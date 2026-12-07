@@ -30,6 +30,7 @@
 - [Components (z-comp)](#components-z-comp)
 - [z-json Utilities](#z-json-utilities)
 - [z-data studio (z-pen)](#z-data-studio-z-pen)
+- [AI ontology layer](#ai-ontology-layer)
 - [Browser Compatibility](#browser-compatibility)
 - [Project Structure](#project-structure)
 - [Performance](#performance)
@@ -721,6 +722,24 @@ Online IDE for creating / debugging / previewing z-data code, apps and component
 
 ---
 
+## AI ontology layer
+
+`ontology/` is an executable, versioned knowledge graph for AI agents. It turns
+the manual, the directives, the API and the atomic CSS rules into stable ids,
+short cards and runnable examples that are checked against the real
+`src/z-data.js` and `css/z-css.js`.
+
+```text
+node ontology/tools/build.mjs --check      # validate + execute 84 examples
+node ontology/tools/explain.mjs "for loop" # symbol or topic lookup
+node ontology/tools/mcp-server.mjs         # MCP server over stdio
+node ontology/bench/run.mjs --all          # task benchmark
+```
+
+Generated projections live in `ontology/dist/`: `cards/level0.md` (a compact
+system-prompt card), `cards/level1.md`, `llms.txt`, `llms-full.txt`,
+`AGENTS.md`, JSON and JSON-LD. See [ontology/README.md](./ontology/README.md).
+
 ## Browser Compatibility
 
 - `z-data.js`, `z-data.min.js`
@@ -751,6 +770,7 @@ z-data/
 │   └── z-css.js         # Runtime (ZData.ss / ZDataStyle)
 ├── www/                 # z-data studio site assets
 ├── z-pen/               # Studio build & tooling scripts
+├── ontology/            # AI ontology: graph, executable examples, MCP server
 ├── dist/                # Build artifacts
 ├── CHANGE.txt           # Changelog
 ├── package.json

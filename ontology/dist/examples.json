@@ -1,0 +1,422 @@
+[
+  {
+    "ok": true,
+    "label": "task.quickstart #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.scope #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.scope #2",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.binding-oneway #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.binding-twoway #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.template-for #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.template-if #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.class-shorthand #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.class-shorthand #2",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.style-shorthand #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.style-shorthand #2",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.event #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.interpolation #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.atomic-css #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.z-none #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.z-cloak #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.expression #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "syntax.expression #2",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.text #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.html #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.class #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.style #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.attr #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.dynamic-props #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.dynamic-events #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.custom-directive #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "template.for-destructuring #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "template.for-key #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "template.for-nested #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "template.else-if #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "template.use #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "template.multiple-roots #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "scope.init #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "scope.data-file #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "scope.function-data #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "scope.args #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "scope.coexist #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "event.modifiers #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "event.debounce #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "event.keyboard-mouse #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "event.change-input #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "binding.two-way #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "api.proxy #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "api.load-html #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "api.start #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "api.on-call #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "api.deb #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "api.ss #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "api.nobserve #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "api.el-data #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "api.fire-change #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "api.emit #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "style.inline #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "style.engine #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "style.media #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "style.state #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "style.groups #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "style.units #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "style.vars #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "json.qs2json #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "json.json2qs #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "json.css2json #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "json.json2css #1",
+    "runner": "js"
+  },
+  {
+    "ok": true,
+    "label": "style.position #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "style.display #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "style.overflow #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "style.color #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "style.brad #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "semantic.reactivity #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "semantic.reactivity #2",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "semantic.key-diff #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "semantic.expression-scope #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "error.expression-warning #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.expression-not-string #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.attr-vs-property #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.class-array-object #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.key-not-literal #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.key-nil #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.this-is-element #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.z-none-scope #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.template-root #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.dynamic-props-attr #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.data-root-required #1",
+    "runner": "html"
+  },
+  {
+    "ok": true,
+    "label": "pit.custom-directive-global #1",
+    "runner": "html"
+  }
+]

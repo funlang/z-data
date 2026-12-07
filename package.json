@@ -11,8 +11,7 @@
   },
   "type": "module",
   "main": "dist/z-data.min.js",
-  "dependencies": {
-  },
+  "dependencies": {},
   "devDependencies": {
     "uglify-js": "^3.13.5"
   },
@@ -24,7 +23,12 @@
     "moloader": "uglifyjs -c -m -o z-pen/res/moloader.min.js z-pen/res/moloader.js",
     "monaco-html": "uglifyjs -c -m -o z-pen/res/html.min.js z-pen/res/html.js",
     "sdrag": "uglifyjs -c -m -o z-pen/res/sdrag.min.js z-pen/res/sdrag.js",
-    "polyfill.js": "uglifyjs -c -m -o z-pen/res/polyfill.min.js z-pen/res/polyfill.js"
+    "polyfill.js": "uglifyjs -c -m -o z-pen/res/polyfill.min.js z-pen/res/polyfill.js",
+    "ontology": "node ontology/tools/build.mjs",
+    "ontology-check": "node ontology/tools/build.mjs --check",
+    "ontology-explain": "node ontology/tools/explain.mjs",
+    "ontology-mcp": "node ontology/tools/mcp-server.mjs",
+    "ontology-bench": "node ontology/bench/run.mjs --all"
   },
   "version": "2.2.0"
 }

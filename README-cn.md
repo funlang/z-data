@@ -29,6 +29,7 @@
 - [组件 Component (z-comp)](#组件-component-z-comp)
 - [z-json 工具](#z-json-工具)
 - [z-data studio (z-pen)](#z-data-studio-z-pen)
+- [AI 本体层](#ai-本体层)
 - [浏览器兼容性](#浏览器兼容性)
 - [项目结构](#项目结构)
 - [性能](#性能)
@@ -714,6 +715,23 @@ document.addEventListener("DOMContentLoaded", () => setTimeout(() => ZData.get =
 
 ---
 
+## AI 本体层
+
+`ontology/` 是面向 AI agent 的可执行、可版本化的知识图谱。它把手册、指令、API
+和原子 CSS 规则组织成稳定的 id、短卡片和可运行示例，并用真实的
+`src/z-data.js` 与 `css/z-css.js` 执行校验。
+
+```text
+node ontology/tools/build.mjs --check      # 校验并执行 84 个示例
+node ontology/tools/explain.mjs "for loop" # 按符号或主题查询
+node ontology/tools/mcp-server.mjs         # 基于 stdio 的 MCP 服务
+node ontology/bench/run.mjs --all          # 任务基准
+```
+
+生成产物在 `ontology/dist/`：`cards/level0.md`（可放入 system prompt 的精简卡片）、
+`cards/level1.md`、`llms.txt`、`llms-full.txt`、`AGENTS.md`、JSON 与 JSON-LD。
+详见 [ontology/README.md](./ontology/README.md)。
+
 ## 浏览器兼容性
 
 - `z-data.js`, `z-data.min.js`
@@ -744,6 +762,7 @@ z-data/
 │   └── z-css.js         # 运行时实现 (ZData.ss / ZDataStyle)
 ├── www/                 # z-data studio 站点资源
 ├── z-pen/               # studio 构建与工具脚本
+├── ontology/            # AI 本体层：图谱、可执行示例、MCP 服务
 ├── dist/                # 构建产物
 ├── CHANGE.txt           # 变更日志
 ├── package.json

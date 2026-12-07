@@ -1,4 +1,9 @@
 
+2026-12-07
+  + ontology/ AI ontology layer
+    * 86 concepts, 84 executable examples
+    * cards / llms.txt / JSON-LD / MCP server
+
 2026-05-30/31
   * observe()
     * debounce(...)()

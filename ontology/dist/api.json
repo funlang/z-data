@@ -1,0 +1,331 @@
+[
+  {
+    "id": "syntax.atomic-css",
+    "type": "style",
+    "name": "Atomic CSS attributes",
+    "summary": "An attribute such as `p1` is compiled to CSS and injected into `<style id=\"z-data-ss\">`. `hover=p2` adds a state selector, `s:p0` a media query, and `bd=\"...\"` a group of declarations.",
+    "syntax": "p1 / hover=p2 / s:p0 / bd=\"style:solid; color:red\"",
+    "card": "<div p1 hover=p2 c#f00></div>",
+    "tags": [
+      "core",
+      "style"
+    ]
+  },
+  {
+    "id": "api.proxy",
+    "type": "api",
+    "name": "ZData.proxy",
+    "summary": "`ZData.proxy(value)` wraps a value in the same reactive proxy the scope uses. Call it on data you create outside a `z-data` literal.",
+    "syntax": "ZData.proxy(value) -> proxy",
+    "card": "ZData.proxy({ ... })",
+    "tags": [
+      "api",
+      "reactivity"
+    ]
+  },
+  {
+    "id": "api.load-html",
+    "type": "api",
+    "name": "ZData.loadHTML",
+    "summary": "`ZData.loadHTML(html, parent, before, args)` parses and inserts markup, runs its scripts, and initializes any new scopes. Use it for HTML that contains `<script>`.",
+    "syntax": "ZData.loadHTML(html, p?, before?, args?) -> void",
+    "card": "ZData.loadHTML(html, parent, before, args)",
+    "tags": [
+      "api"
+    ]
+  },
+  {
+    "id": "api.start",
+    "type": "api",
+    "name": "ZData.start",
+    "summary": "`ZData.start()` scans the document and initializes every `[z-data]` root that is not inside a `z-none` boundary. It runs automatically on `DOMContentLoaded`.",
+    "syntax": "ZData.start() -> void",
+    "card": "ZData.start()",
+    "tags": [
+      "api",
+      "lifecycle"
+    ]
+  },
+  {
+    "id": "api.on-call",
+    "type": "api",
+    "name": "ZData.on / call",
+    "summary": "`ZData.on(name, fn)` registers a hook and `ZData.call(name, args)` invokes it. Use it to connect independent parts without global state.",
+    "syntax": "ZData.on(name, fn) / ZData.call(name, args)",
+    "card": "ZData.on(name, fn); ZData.call(name, args)",
+    "tags": [
+      "api",
+      "hook"
+    ]
+  },
+  {
+    "id": "api.deb",
+    "type": "api",
+    "name": "ZData.deb",
+    "summary": "`ZData.deb(fn, ms)` returns a debounced function. Repeated calls within the delay collapse into one call with the latest arguments.",
+    "syntax": "ZData.deb(fn, ms) -> function",
+    "card": "ZData.deb(fn, 250)",
+    "tags": [
+      "api",
+      "utility"
+    ]
+  },
+  {
+    "id": "api.ss",
+    "type": "api",
+    "name": "ZData.ss",
+    "summary": "`ZData.ss(name)` returns the full CSS property for an atomic abbreviation. `ZData.ss(name, '')` compiles the rule and returns its CSS.",
+    "syntax": "ZData.ss(name, value?) -> string",
+    "card": "ZData.ss('brad') -> 'border-radius'",
+    "tags": [
+      "api",
+      "style"
+    ]
+  },
+  {
+    "id": "api.nobserve",
+    "type": "api",
+    "name": "ZData.nobserve",
+    "summary": "Set `ZData.nobserve=true` to stop observing the DOM for new nodes. Data reactivity still works; call `ZData.loadHTML` for dynamic markup instead of relying on the observer.",
+    "card": "ZData.nobserve = true",
+    "tags": [
+      "api",
+      "performance"
+    ]
+  },
+  {
+    "id": "api.el-data",
+    "type": "api",
+    "name": "$el and $data",
+    "summary": "Inside an event expression `$el` is the scope root. `$el.$data` is the reactive data object. `this` is the element that owns the listener.",
+    "card": "$el.$data.n = 5",
+    "tags": [
+      "api",
+      "scope"
+    ]
+  },
+  {
+    "id": "api.fire-change",
+    "type": "api",
+    "name": "el.fireChange",
+    "summary": "When you change a two-way bound value outside z-data, call `el.fireChange()` to emit the `change` event and write the value back to the data.",
+    "syntax": "el.fireChange() -> void",
+    "card": "el.fireChange()",
+    "tags": [
+      "api",
+      "form"
+    ]
+  },
+  {
+    "id": "api.emit",
+    "type": "api",
+    "name": "$emit and CustomEvent",
+    "summary": "The scope environment exposes `$emit(el, name, detail)`, which dispatches a bubbling `CustomEvent`. Use it to notify parents and other listeners.",
+    "card": "$emit(this, 'saved', {id:1})",
+    "tags": [
+      "api",
+      "event"
+    ]
+  },
+  {
+    "id": "component.z-comp",
+    "type": "component",
+    "name": "z-comp",
+    "summary": "`z-comp=url` fetches a component at runtime. A `z-` tag or a `del` attribute removes the placeholder; other tags keep it. A relative path or an `http(s)` URL is fetched.",
+    "card": "<div z-comp=./card.html></div>",
+    "tags": [
+      "component"
+    ]
+  },
+  {
+    "id": "component.placeholder",
+    "type": "component",
+    "name": "Component placeholder",
+    "summary": "A custom element such as `<z-card>` or an element with `del` is removed after the component loads. Use a normal element to keep the wrapper.",
+    "card": "<z-card z-comp=./card.html></z-card>",
+    "tags": [
+      "component"
+    ]
+  },
+  {
+    "id": "component.get",
+    "type": "component",
+    "name": "ZData.get",
+    "summary": "Set `ZData.get = url => Promise<string>` to provide component and script text, including the `z://` protocol. `z-comp=z://name` uses it without a normal URL.",
+    "card": "ZData.get = url => fetch(url).then(r=>r.text())",
+    "tags": [
+      "component",
+      "plugin"
+    ]
+  },
+  {
+    "id": "style.inline",
+    "type": "style",
+    "name": "Inline atomic usage",
+    "summary": "Write atomic markers as plain attributes on any element inside a scope. No class names and no build step are involved; the engine injects a stylesheet.",
+    "card": "<div p1 hover=p2 a-hover=p3></div>",
+    "tags": [
+      "style"
+    ]
+  },
+  {
+    "id": "style.engine",
+    "type": "style",
+    "name": "ZDataStyle.add",
+    "summary": "`ZDataStyle.add({selector: {property: value}})` injects CSS at runtime. The engine merges rules and writes `<style id=\"z-data-ss\">`.",
+    "syntax": "ZDataStyle.add(cssObject) -> void",
+    "card": "ZDataStyle.add({'.foo': {color: 'red'}})",
+    "tags": [
+      "style",
+      "api"
+    ]
+  },
+  {
+    "id": "style.media",
+    "type": "style",
+    "name": "Media queries",
+    "summary": "Prefix an atomic marker with `s:`, `m:`, `l:`, `xl:`, `2xl:` or `print:`. The engine wraps the rule in an `@media` block.",
+    "card": "s:p0 m:p2",
+    "tags": [
+      "style"
+    ]
+  },
+  {
+    "id": "style.state",
+    "type": "style",
+    "name": "State selectors",
+    "summary": "`hover=p2`, `focus=c#f00` and `after=p1` attach a state or pseudo-element selector. The declaration value uses the same atomic grammar.",
+    "card": "hover=p2 focus=c#f00 after=p1",
+    "tags": [
+      "style"
+    ]
+  },
+  {
+    "id": "style.groups",
+    "type": "style",
+    "name": "Property groups",
+    "summary": "A group attribute expands a semicolon-separated declaration list under a property family. `bd=\"style:solid; width:1px; color:red\"` produces border-style, border-width and border-color.",
+    "card": "bd=\"style:solid; width:1px; color:red\"",
+    "tags": [
+      "style"
+    ]
+  },
+  {
+    "id": "style.units",
+    "type": "style",
+    "name": "Units and scales",
+    "summary": "A bare number is scaled to rem (`p1` = 0.25rem, `p2` = 0.5rem). Add a unit (`p2px`), a percent (`p50%`) or a CSS variable (`m--sm`).",
+    "card": "p1 p2px p50% m--sm",
+    "tags": [
+      "style"
+    ]
+  },
+  {
+    "id": "style.vars",
+    "type": "style",
+    "name": "CSS variables",
+    "summary": "A `--name` token is emitted as `var(--name)`. Use it for spacing tokens: `m--sm` becomes `margin:var(--sm)`.",
+    "card": "m--sm py--lg",
+    "tags": [
+      "style"
+    ]
+  },
+  {
+    "id": "json.qs2json",
+    "type": "utility",
+    "name": "qs2json",
+    "summary": "`qs2json(str, dot, defValue, regex)` parses a query string or key-value text into nested JSON. The optional dot argument changes the key separator.",
+    "syntax": "qs2json(str, dot='.', defValue='', regex=false) -> object",
+    "card": "qs2json('a=1&b=2')",
+    "tags": [
+      "utility",
+      "json"
+    ]
+  },
+  {
+    "id": "json.json2qs",
+    "type": "utility",
+    "name": "json2qs",
+    "summary": "`json2qs(obj, and, eq, dot, cb)` serializes an object into a query string. Nested objects become dotted keys; arrays and objects become `[]` and `{}`.",
+    "syntax": "json2qs(obj, and='&', eq='=', dot='.', cb?) -> string",
+    "card": "json2qs({a:1,b:2})",
+    "tags": [
+      "utility",
+      "json"
+    ]
+  },
+  {
+    "id": "json.css2json",
+    "type": "utility",
+    "name": "css2json",
+    "summary": "`css2json(str)` parses a CSS declaration string. With the default hyphen separator a property such as `font-size` becomes a nested `font.size` key.",
+    "syntax": "css2json(str) -> object",
+    "card": "css2json('color:red')",
+    "tags": [
+      "utility",
+      "style"
+    ]
+  },
+  {
+    "id": "json.json2css",
+    "type": "utility",
+    "name": "json2css",
+    "summary": "`json2css(obj, level)` serializes nested objects to CSS. With `level` it emits selector blocks; `transform` and `filter` objects become function arguments.",
+    "syntax": "json2css(obj, level?) -> string",
+    "card": "json2css({color:'red'})",
+    "tags": [
+      "utility",
+      "style"
+    ]
+  },
+  {
+    "id": "style.position",
+    "type": "style",
+    "name": "Position and offsets",
+    "summary": "`pos-absolute` sets position. `l0`, `t1`, `r2`, `b3` set left, top, right and bottom on the same numeric scale; add a unit suffix for exact values.",
+    "card": "pos-absolute l0 t1",
+    "tags": [
+      "style"
+    ]
+  },
+  {
+    "id": "style.display",
+    "type": "style",
+    "name": "Display and cursor",
+    "summary": "`d-flex`, `d-block`, `cs-pointer` and other members of the `POS` family set display, cursor, visibility, white-space, user-select and pointer-events.",
+    "card": "d-flex cs-pointer",
+    "tags": [
+      "style"
+    ]
+  },
+  {
+    "id": "style.overflow",
+    "type": "style",
+    "name": "Overflow",
+    "summary": "`o-scroll` sets overflow. `ox-hidden` and `oy-visible` set a single axis.",
+    "card": "o-scroll ox-hidden",
+    "tags": [
+      "style"
+    ]
+  },
+  {
+    "id": "style.color",
+    "type": "style",
+    "name": "Color and background",
+    "summary": "`c#f00` sets color and `b#fff` sets background. A `--name` value is wrapped in `var()`. The atomic color rule accepts hex values and variables; use `:style` for other CSS color syntax.",
+    "card": "c#f00 b#fff",
+    "tags": [
+      "style"
+    ]
+  },
+  {
+    "id": "style.brad",
+    "type": "style",
+    "name": "Border radius",
+    "summary": "`brad2` sets border-radius on the same numeric scale. The runtime also accepts percentage and variable suffixes.",
+    "card": "brad2",
+    "tags": [
+      "style"
+    ]
+  }
+]

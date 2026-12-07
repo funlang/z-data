@@ -1,0 +1,31 @@
+# z-data
+
+> z-data is a ~8 KB, zero-dependency, VDOM-less front-end framework. It drives the H5 DOM with template directives and an embedded atomic CSS engine. This file is the AI entry point.
+
+Ontology v0.1.0 for z-data 2.2.0.
+
+## Start here
+
+- [README](https://github.com/Funlang/z-data/blob/main/README.md): human guide and API reference
+- [Ontology](https://github.com/Funlang/z-data/tree/main/ontology): source graph and executable examples
+- [Full ontology text](https://funlang.org/z-data/ontology/llms-full.txt): every concept and example
+- [Level 0 card](https://funlang.org/z-data/ontology/cards/level0.md): irreducible syntax
+
+## Core concepts
+
+- [task.quickstart](https://funlang.org/z-data/ontology/#task.quickstart): Quick start. Load z-data, put a data object in `z-data`, and bind with `:text` or `<template for>`. There is no build step and no virtual DOM.
+- [syntax.scope](https://funlang.org/z-data/ontology/#syntax.scope): Scope root. `z-data="{...}"` starts a scope. The object literal, function result or component data becomes reactive, and descendants can bind to its properties by name.
+- [syntax.binding-oneway](https://funlang.org/z-data/ontology/#syntax.binding-oneway): One-way binding. `:` binds a DOM property to a JavaScript expression. `:text` maps to `textContent`, `:html` to `innerHTML`, and other names set properties.
+- [syntax.binding-twoway](https://funlang.org/z-data/ontology/#syntax.binding-twoway): Two-way binding. `::` binds in both directions. User changes write back to the data property. For text inputs z-data listens to `input`; other controls use `change`.
+- [syntax.template-for](https://funlang.org/z-data/ontology/#syntax.template-for): Loop. `<template for='v in items'>` repeats its child nodes. `k:v,i` destructures key, value and index. The loop variable is available to nested bindings.
+- [syntax.template-if](https://funlang.org/z-data/ontology/#syntax.template-if): Conditional. `<template if=expr>` renders its children when the expression is truthy. A following `<template else>` or `<template else if=expr>` handles the other branch.
+- [syntax.class-shorthand](https://funlang.org/z-data/ontology/#syntax.class-shorthand): Class shorthand. `.name=expr` is `:class.name=expr`. A truthy value adds the class. A class name ending in `-` appends a non-boolean value, so `.p-=2` adds `p-2`.
+- [syntax.style-shorthand](https://funlang.org/z-data/ontology/#syntax.style-shorthand): Style shorthand. `..name=expr` and `#name=expr` set a style property from a JavaScript expression. `!name=text` sets a string value. Use `..font-size` for hyphenated properties.
+- [syntax.event](https://funlang.org/z-data/ontology/#syntax.event): Event binding. `@event=expr` attaches a DOM event listener. Data names are in scope; `this` is the element. `$el` is the scope root.
+- [syntax.interpolation](https://funlang.org/z-data/ontology/#syntax.interpolation): Text interpolation. A `${expr}` inside a text node or a non-bound attribute value is compiled as a template literal. Bound attributes (`:`, `@`, `.`, `..`, `#`, `!`) are already expressions and do not need `${}`.
+- [syntax.atomic-css](https://funlang.org/z-data/ontology/#syntax.atomic-css): Atomic CSS attributes. An attribute such as `p1` is compiled to CSS and injected into `<style id="z-data-ss">`. `hover=p2` adds a state selector, `s:p0` a media query, and `bd="..."` a group of declarations.
+- [syntax.z-none](https://funlang.org/z-data/ontology/#syntax.z-none): Scope boundary. `z-none` stops z-data from processing an element and everything inside it. Use it to embed another framework, raw markup, or a template definition.
+- [syntax.z-cloak](https://funlang.org/z-data/ontology/#syntax.z-cloak): Cloak. `z-cloak` marks unprocessed markup. Pair it with CSS `[z-cloak]{display:none}` and remove it with `:z-cloak.attr=false` once the scope renders.
+- [syntax.expression](https://funlang.org/z-data/ontology/#syntax.expression): Expressions. Every binding value is a JavaScript expression evaluated with the scope data in scope. Use quotes for a literal string, and data names directly for values.
+
+The full index is in llms-full.txt.
